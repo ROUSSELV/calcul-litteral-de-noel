@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions de Noël : calcul littéral</title>
+<meta name="claude:search" content="Page interactive de révision de mathématiques pour la classe de 5e, sur le thème de Noël, à faire pendant les vacances. Cinq parties sur le calcul littéral (produire, calculer, simplifier, réduire une expression, tester une égalité), chacune avec une évaluation diagnostique puis un parcours de ceintures blanche, verte et rouge. Chaque ceinture rouge allume une boule du sapin dessiné en haut de page. Couleurs vert sapin, rouge et doré.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&family=STIX+Two+Text:ital@0;1&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<style>
+/* IDEA: on décore le sapin de la classe : chaque ceinture rouge allume une boule, l'étoile s'allume à la fin.
+   COLOUR: vert sapin, rouge de Noël, doré ; encadrés bleu / orange / rose comme dans les pages Simplifier et Réduire. */
+:root{color-scheme:light;
+--bg:#fbf6ec;--ink:#1d2420;--mute:#56605a;--card:#fffdf7;--line:#e3dccb;
+--sap:#17513a;--sap2:#2f7a4f;--red:#c41e3a;--gold:#d99a1e;--goldl:#fbe9bf;
+--bl:#dde7f3;--blb:#6b93c7;--blt:#2e6bb0;--or:#fde2c6;--orb:#f1b66c;--pk:#f9dcea;--pkb:#d6248f;--grn:#2a8a3e;
+--ok:#1d8445;--okbg:#e3f6ea;--ko:#c42b2b;--kobg:#fde6e6;--warn:#a35a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tag{font-family:Fredoka,Nunito,sans-serif;font-weight:600}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px;color:var(--sap)}
+h3{font-size:20px;margin:0 0 8px;color:var(--red)}
+.m{font-family:"Cambria Math","STIX Two Text","Noto Sans Math",Georgia,serif;font-style:normal;white-space:nowrap;font-size:1.08em;padding-inline:.06em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sap);color:#fff8ea;padding:22px max(5vw,16px) 0;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffffff55 1.5px,transparent 2px) 0 0/46px 46px,radial-gradient(circle,#ffffff33 1px,transparent 1.5px) 23px 17px/38px 38px;pointer-events:none}
+.hwrap{position:relative;max-width:1100px;margin:auto;display:flex;gap:24px;align-items:center;justify-content:space-between}
+@media(max-width:600px){.hwrap{flex-wrap:wrap}}
+.hwrap p{margin:8px 0 0;color:#e6efe5;max-width:56ch}
+.hwrap .sub{color:var(--goldl);font-weight:800}
+#tree{width:min(230px,42vw);height:auto;flex:none}
+#tree .bo{fill:#ffffff26;stroke:#ffffff99;stroke-width:2;transition:fill .5s}
+#tree .bo.on{stroke:#fff}
+#tree text{font:700 12px Nunito,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#tree .star{fill:#ffffff26;stroke:#ffffffaa;stroke-width:2;transition:fill .5s}
+#tree .star.on{fill:var(--gold);stroke:#fff3c4;filter:drop-shadow(0 0 8px #ffd56b)}
+.reset{background:transparent;color:#fff8ea;border:2px solid #ffffff66;font:inherit;font-size:14px;border-radius:10px;min-height:40px;padding:4px 12px;cursor:pointer;margin-top:14px}
+.reset.armed{background:var(--red);border-color:var(--red)}
+nav{position:relative;max-width:1100px;margin:18px auto 0;display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:#fff8ea;font-weight:800;padding:12px 16px;border-radius:14px 14px 0 0;background:#ffffff1f;font-size:15px}
+nav a[aria-current]{background:var(--bg);color:var(--sap)}
+nav a i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffffff55;margin-right:6px}
+nav a i.on{background:var(--gold)}
+main{max-width:1100px;margin:auto;padding:28px max(5vw,16px) 60px}
+section[hidden]{display:none}
+.lead{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.box{position:relative;border:3px solid var(--blb);background:var(--bl);border-radius:18px;padding:30px 22px 18px;margin:30px 0 18px}
+.box .tag{position:absolute;top:-19px;left:22px;background:var(--card);border:3px solid currentColor;border-radius:10px;padding:3px 14px;font-size:17px;color:var(--blb)}
+.box.or{border-color:var(--orb);background:var(--or)}.box.or .tag{color:var(--orb)}
+.box.gr{border-color:var(--sap2);background:var(--card)}.box.gr .tag{color:var(--sap2)}
+.box p{margin:0 0 6px}
+details.rap{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 18px;margin:0 0 20px}
+details.rap summary{cursor:pointer;font-weight:800;color:var(--sap);min-height:32px}
+details.rap .box{margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:6px 0}
+.pick{display:inline-flex;flex-wrap:wrap;gap:6px;padding:3px;border-radius:12px}
+.pick button,.btn,.key{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:44px;padding:4px 14px}
+.pick button:hover,.key:hover{border-color:var(--sap2)}
+.pick button.on{border-color:var(--sap);background:#dcefe2;font-weight:800}
+.pick.ok{background:var(--okbg);outline:2px solid var(--ok)}.pick.ko{background:var(--kobg);outline:2px solid var(--ko)}
+.pick button.good{border-color:var(--ok);background:var(--okbg);font-weight:800}.pick button.bad{border-color:var(--ko);background:var(--kobg);text-decoration:line-through}.pick.lock button{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blt);outline-offset:2px}
+.btn{background:var(--red);border-color:var(--red);color:#fff;font-weight:800;padding:8px 20px}
+.btn.ghost{background:transparent;color:var(--red)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.fix{font-weight:800;color:var(--ok);font-size:15px}
+.okt{color:var(--ok)}.kot{color:var(--ko)}.wt{color:var(--warn)}
+.small{font-size:14px;color:var(--mute)}
+input.ans,input.num{font:inherit;font-size:18px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;padding:6px 12px}
+input.ans{flex:1 1 200px;font-family:"Cambria Math","STIX Two Text",Georgia,serif;font-style:italic;font-size:20px}
+input.big{font:inherit;font-family:"Cambria Math","STIX Two Text",Georgia,serif;font-size:19px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;padding:6px 12px;flex:1 1 260px;width:100%;min-width:min(260px,100%)}
+input.big.ok{border-color:var(--ok);background:var(--okbg)}input.big.ko{border-color:var(--ko);background:var(--kobg)}
+input.num{width:68px;min-height:42px;text-align:center;font-weight:800}
+input.ok{border-color:var(--ok);background:var(--okbg)}input.ko{border-color:var(--ko);background:var(--kobg)}
+.keys{display:flex;flex-wrap:wrap;gap:6px}.key{min-width:44px;padding:4px 10px;font-family:"Cambria Math","STIX Two Text",serif;font-size:19px}
+.prev{min-height:22px;margin-top:6px}
+.expr{font-size:22px;background:var(--bl);border-radius:12px;padding:4px 14px;display:inline-block}
+.fig{display:flex;justify-content:center;margin:6px 0}.fig svg{width:min(280px,100%);height:auto}
+.prog{border:3px dashed var(--red);background:#fff;border-radius:14px;padding:10px 18px;margin:10px 0;max-width:420px}
+.prog b{font-family:Fredoka,sans-serif;color:var(--red);display:block;margin-bottom:4px}
+.prog div{padding:3px 0;border-top:1px dotted var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 28px}
+.cols>div{padding:8px 0}
+.cols>div+div{border-left:2px solid #b9a3d6;padding-left:24px}
+@media(max-width:700px){.cols>div+div{border-left:0;padding-left:0;border-top:2px dashed #b9a3d6}}
+.col{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px 8px;align-items:center}
+.col .hd,.col1 .hd{grid-column:1/-1;font-weight:800}
+.col1{display:grid;gap:8px}.col1 input.big{max-width:420px}
+.col>span{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.tl{color:var(--blt);font-weight:800}.tr{color:var(--grn);font-weight:800}.tv{color:var(--pkb);font-weight:800}
+.hotte{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.grp{display:flex;flex-direction:column;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:6px 12px 4px}
+.grp .f{font-size:26px;letter-spacing:2px}
+.grp small{font-size:13px;color:var(--mute);font-weight:800}
+.hwrapone{container-type:inline-size}
+.hotte.one{flex-wrap:nowrap;gap:.3em;font-size:min(16px,1.9cqw);overflow-x:auto;padding-bottom:4px}.one .grp{flex:none;padding:.3em .45em .2em;border-radius:.75em;box-shadow:none}.one .f{font-size:1.2em;letter-spacing:0;white-space:nowrap}.one .bou{width:1.2em;height:1.4em;margin:0 .05em;vertical-align:-.25em}.one small{font-size:.72em;line-height:1.15;text-align:center;white-space:nowrap}.one .plus{font-size:1.3em;flex:none}
+@container (max-width:520px){.hotte.one{flex-wrap:wrap;font-size:14px}}
+.grp.res{border-color:var(--sap2);background:#eef7f0}.grp.res .f{max-width:200px;text-align:center}
+.bou{width:26px;height:30px;vertical-align:-4px;margin:0 2px}
+.plus{font-family:Fredoka,sans-serif;font-size:26px;color:var(--red)}
+/* ceintures */
+.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 20px}
+.belt{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 8px 10px;text-align:center;cursor:pointer}
+.belt svg{width:100%;max-width:150px;height:auto;display:block;margin:auto}
+.belt strong{display:block;font-family:Fredoka,sans-serif;font-size:17px}
+.belt small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.belt.cur{border-color:var(--red);box-shadow:0 0 0 3px #f6d3da}
+.belt.lock{cursor:default}.belt.lock svg{opacity:.25;filter:grayscale(1)}
+.belt.got small:first-of-type{color:var(--ok);font-weight:800}
+.goal{display:inline-block;background:var(--goldl);border:2px solid var(--gold);border-radius:999px;padding:2px 12px;font-weight:800;font-size:15px}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 6px 0 var(--line)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-weight:800;font-size:15px}
+.dots{display:flex;gap:5px;flex-wrap:wrap}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.cur{background:var(--red)}.dots i.ok{background:var(--ok)}.dots i.ko{background:var(--ko)}.dots i.done{background:var(--mute)}
+.qtext{font-size:clamp(18px,2.2vw,21px);margin:16px 0;line-height:1.6}
+.qtext .small,.enig .small{display:block;margin-top:6px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.ch span{min-width:0}.ch .m{white-space:normal}
+.ch{font:inherit;font-size:18px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:8px 14px}
+.ch b{font-family:Fredoka,sans-serif;width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--goldl);color:var(--red);font-size:15px}
+.ch:hover:not(:disabled){border-color:var(--sap2)}
+.ch.sel{border-color:var(--sap);background:#dcefe2}.ch.good{border-color:var(--ok);background:var(--okbg)}.ch.bad{border-color:var(--ko);background:var(--kobg)}
+.ch:disabled{cursor:default}
+.fb{margin-top:14px}.fb p{margin:0 0 10px}
+.big{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.big svg{width:min(220px,60vw);height:auto}
+.big svg.win{animation:pop .7s ease-out}
+@keyframes pop{0%{transform:scale(.4) rotate(-12deg);opacity:0}70%{transform:scale(1.08)}100%{transform:none}}
+.recap{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+.recap td,.recap th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.recap th{background:var(--goldl)}
+.scroll{overflow-x:auto}
+.ov{position:fixed;inset:0;background:#0007;z-index:10;display:grid;place-items:center;padding:16px}.ov[hidden]{display:none}
+.panel{background:var(--card);border-radius:20px;padding:24px clamp(18px,4vw,32px);max-width:620px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 50px #0005}
+.panel h3{margin-top:16px}
+.code{font:700 clamp(17px,3.4vw,24px)/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;background:var(--goldl);border:2px dashed var(--gold);border-radius:12px;padding:12px 16px;text-align:center;user-select:all;overflow-wrap:anywhere}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;margin:16px 0}
+.xp{display:inline-flex;align-items:center;gap:4px;background:var(--gold);color:#2b1d00;text-decoration:none;font-weight:800;font-size:15px;border-radius:999px;padding:8px 16px;min-height:40px}
+.xp b{font-family:Fredoka,sans-serif;font-size:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--sap);color:#fff8ea;border:2px solid var(--gold);border-radius:999px;padding:10px 22px;font-weight:800;z-index:9;box-shadow:0 6px 20px #0004;animation:tin .3s ease-out}
+@keyframes tin{from{transform:translate(-50%,20px);opacity:0}}
+.xpbar{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;background:var(--goldl);border:2px solid var(--gold);border-radius:14px;padding:10px 18px;font-size:18px}
+.codelock{display:flex;justify-content:center;gap:10px;margin:22px 0}
+.codelock span{width:clamp(48px,10vw,72px);aspect-ratio:3/4;display:grid;place-items:center;font:600 clamp(28px,5vw,44px) Fredoka,sans-serif;background:var(--sap);color:#ffffff55;border-radius:12px;border:3px solid var(--gold)}
+.codelock span.got{color:var(--goldl);background:var(--red)}
+.digit h3{margin-bottom:4px}
+.enig{border-top:1px dashed var(--line);padding:10px 0}.enig.op{background:#fffaf0}
+.enig p{margin:6px 0}
+.emo{display:grid;gap:4px;font-size:24px;margin:8px 0;padding:10px 16px;background:#fff;border:2px solid var(--line);border-radius:12px;width:max-content;max-width:100%}
+.eh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.eh .btn{margin-left:auto;font-size:15px;min-height:40px;padding:4px 14px}.eh .btn:disabled{opacity:.4;cursor:not-allowed}
+.lvl{font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--line)}
+.l0{background:#f3d0d6;color:#8f1b1b}.l1{background:#fde2c6;color:#8a4b00}.l2{background:#fbe9bf;color:#6b4e00}.l3{background:#dcefe2;color:#1c6a35}.l4{background:#dde7f3;color:#2e6bb0}
+.lettre{background:#fffdf3;border:3px solid var(--gold);border-radius:6px;padding:26px 30px;margin:20px auto;max-width:620px;font-size:18px;box-shadow:0 10px 30px #0002;animation:pop .7s ease-out}
+.lettre p{margin:0 0 12px}
+@media(max-width:600px){body{font-size:16px}#tree{width:150px}.rail{gap:6px}.belt small{display:none}.choices{grid-template-columns:1fr}}
+</style>
+<header>
+  <div class="hwrap">
+    <div>
+      <p class="sub">5<sup>e</sup> · Vacances de Noël</p>
+      <h1>Révisions de Noël&nbsp;: le calcul littéral</h1>
+      <p>Cinq parties. Dans chacune : une évaluation diagnostique pour savoir où tu en es, puis les ceintures blanche, verte et rouge. Chaque ceinture rouge allume une boule du sapin. Les cinq boules allumées font briller l’étoile !</p>
+      <p class="sub" style="font-size:18px">🎅 Chaque bonne réponse te fait gagner des XP : dépense-les pour résoudre les énigmes et ouvrir le coffre du Père Noël !</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px"><a class="xp" id="xp" href="#coffre"></a><button class="reset" id="savebtn" type="button" style="margin-top:0">💾 Sauvegarder / reprendre</button><button class="reset" id="reset" type="button" style="margin-top:0">↺ Tout recommencer</button></div>
+    </div>
+    <svg id="tree" viewBox="0 0 220 270" role="img" aria-label="Sapin de Noël avec cinq boules, une par partie, et une étoile">
+      <polygon class="star" id="star" points="110,8 117,27 137,27 121,39 127,58 110,47 93,58 99,39 83,27 103,27"/>
+      <polygon points="110,48 58,118 162,118" fill="#2f7a4f"/>
+      <polygon points="110,84 42,172 178,172" fill="#2a6e47"/>
+      <polygon points="110,128 26,236 194,236" fill="#256441"/>
+      <path d="M70 112 Q110 132 150 110 M55 165 Q110 192 166 162 M40 228 Q110 258 182 226" fill="none" stroke="#fbe9bf" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+      <rect x="97" y="236" width="26" height="24" rx="3" fill="#7a4a2a"/>
+      <g id="boules"></g>
+    </svg>
+  </div>
+  <nav aria-label="Parties" id="nav"></nav>
+</header>
+<main id="main"></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const mi=c=>c==='h'?'ℎ':String.fromCodePoint((c>='a'?0x1D44E-97:0x1D434-65)+c.charCodeAt(0));
+function fm(s){s=String(s).replace(/[a-zA-Z]/g,mi);
+  s=s.replace(/\//g,' ÷ ').replace(/\^(\d)/g,'<sup>$1</sup>').replace(/\*/g,' × ').replace(/\+/g,' + ').replace(/-/g,' − ').replace(/=/g,' = ');
+  s=s.replace(/^ − /,'−').replace(/\( − /g,'(−');
+  return '<span class="m">'+s+'</span>'}
+function ps(list){let s='';for(const[c,m]of list){if(!c)continue;const a=Math.abs(c),t=(m&&a===1)?m:a+m;s+=s===''?(c<0?'-':'')+t:(c<0?'-':'+')+t}return s||'0'}
+const X=fm('x'),N=fm('n');
+
+/* ---------- moteur : égalité et forme réduite ---------- */
+const PN=s=>{s=String(s).replace(/\s+/g,'').replace(/,/g,'.').replace(/[×·]/g,'*').replace(/[−–]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3');const q=s.lastIndexOf('=');return q>=0?s.slice(q+1):s};
+const padd=(A,B,s=1)=>{const o=new Map(A);for(const[k,c]of B)o.set(k,(o.get(k)||0)+s*c);return o};
+const pmul=(A,B)=>{const o=new Map();for(const[k1,c1]of A)for(const[k2,c2]of B){const k=(k1+k2).split('').sort().join('');o.set(k,(o.get(k)||0)+c1*c2)}return o};
+const pclean=A=>{const o=new Map();for(const[k,c]of A){const r=Math.round(c*1e9)/1e9;if(r)o.set(k,r)}return o};
+function pp(str){const s=PN(str),t=s.match(/\d+(?:\.\d+)?|[a-zA-Z]|[-+*^()]/g)||[];if(!t.length||t.join('')!==s)throw 0;
+  let p=0;const peek=()=>t[p],eat=()=>t[p++];
+  const atom=()=>{const k=eat();if(k===undefined)throw 0;if(/^\d/.test(k))return new Map([['',+k]]);
+    if(/^[a-zA-Z]$/.test(k))return new Map([[k,1]]);if(k==='('){const e=expr();if(eat()!==')')throw 0;return e}throw 0};
+  const pow=()=>{let b=atom();while(peek()==='^'){eat();const e=eat();if(!/^\d$/.test(e||''))throw 0;let r=new Map([['',1]]);for(let i=0;i<+e;i++)r=pmul(r,b);b=r}return b};
+  const unary=()=>{if(peek()==='-'){eat();return padd(new Map(),unary(),-1)}if(peek()==='+'){eat();return unary()}return pow()};
+  const term=()=>{let n=unary();for(;;){const k=peek();if(k==='*'){eat();n=pmul(n,unary())}else if(k!==undefined&&/^[\d.a-zA-Z(]/.test(k))n=pmul(n,pow());else break}return n};
+  const expr=()=>{let n=term();while(peek()==='+'||peek()==='-'){const o=eat(),r=term();n=padd(n,r,o==='+'?1:-1)}return n};
+  const f=expr();if(p!==t.length)throw 0;return pclean(f)}
+function reduced(raw){const s=PN(raw);if(/[*()\/]/.test(s))return 'x';
+  const terms=s.match(/[+-]?[^+-]+/g)||[];const keys=new Set();
+  for(let t of terms){t=t.replace(/^[+-]/,'');const m=t.match(/^(\d+(?:\.\d+)?)?((?:[a-zA-Z](?:\^\d)?)*)$/);if(!m)return 'g';
+    if(m[2]&&m[1]==='1')return 'un';
+    const ls=m[2].replace(/\^\d/g,'');if(new Set(ls).size!==ls.length)return 'x';
+    const kk=[...pp(t).keys()].join('|');if(keys.has(kk))return 'g';keys.add(kk)}
+  return ''}
+const WHY={x:'Il reste un signe ×, une parenthèse ou une lettre répétée : simplifie d’abord.',un:'Écris '+X+' plutôt que '+fm('1x')+'.',g:'Il reste des termes de même nature à regrouper.'};
+function ev(str){const s=PN(str).replace(/[÷:]/g,'/'),t=s.match(/\d+(?:\.\d+)?|[a-zA-Z]|[-+*/^()]/g)||[];if(!t.length||t.join('')!==s)throw 0;
+  let p=0;const used=new Set(),peek=()=>t[p],eat=()=>t[p++];
+  const atom=()=>{const k=eat();if(k===undefined)throw 0;if(/^\d/.test(k)){const c=+k;return()=>c}
+    if(/^[a-zA-Z]$/.test(k)){used.add(k);return v=>v[k]}if(k==='('){const e=expr();if(eat()!==')')throw 0;return e}throw 0};
+  const pow=()=>{let b=atom();while(peek()==='^'){eat();const e=atom(),l=b;b=v=>Math.pow(l(v),e(v))}return b};
+  const unary=()=>{if(peek()==='-'){eat();const f=unary();return v=>-f(v)}if(peek()==='+'){eat();return unary()}return pow()};
+  const term=()=>{let n=unary();for(;;){const k=peek();if(k==='*'||k==='/'){eat();const r=unary(),l=n;n=k==='*'?v=>l(v)*r(v):v=>l(v)/r(v)}
+    else if(k!==undefined&&/^[\d.a-zA-Z(]/.test(k)){const r=pow(),l=n;n=v=>l(v)*r(v)}else break}return n};
+  const expr=()=>{let n=term();while(peek()==='+'||peek()==='-'){const o=eat(),r=term(),l=n;n=o==='+'?v=>l(v)+r(v):v=>l(v)-r(v)}return n};
+  const f=expr();if(p!==t.length)throw 0;return{f,used}}
+function sameF(a,b,vars){const A=ev(a),B=ev(b);for(let k=0;k<6;k++){const v={};vars.forEach((x,j)=>v[x]=1.37+k*1.91+j*.73);const p=A.f(v),q=B.f(v);if(!isFinite(p)||Math.abs(p-q)>1e-7*Math.max(1,Math.abs(q)))return false}return true}
+
+/* vérifie une réponse tapée : {retry} = message sans pénalité, sinon {ok,msg} */
+function checkT(e,raw){const s=PN(raw);let r;
+  try{r=ev(raw)}catch(x){return{retry:'Je ne comprends pas cette écriture : vérifie les signes et les parenthèses.'}}
+  for(const u of r.used)if(!e.v.includes(u))return{retry:`La lettre « ${u} » n’est pas attendue ici.`};
+  if(!sameF(raw,e.t,e.v))return{ok:false};
+  if(e.mode==='simp'){
+    if(/\*/.test(s))return{ok:false,msg:'C’est égal, mais il reste un signe × à supprimer.'};
+    if(e.t.includes('(')&&!s.includes('('))return{ok:false,msg:'Il fallait garder les parenthèses : simplifier, ce n’est pas développer.'};
+    if(/([a-z])\1/.test(s))return{ok:false,msg:'Écris '+fm('x^2')+' plutôt que '+fm('xx')+'.'};
+    if(/[a-zA-Z]\d/.test(s))return{ok:false,msg:'Écris le nombre devant la lettre : '+fm('7a')+' et non '+fm('a7')+'.'};
+    if(/(^|[^\d.])1[a-zA-Z(]/.test(s))return{ok:false,msg:'On n’écrit pas le 1 : '+X+' et non '+fm('1x')+'.'};
+    return{ok:true}}
+  if(e.red){let w='';try{w=reduced(raw)}catch(x){w='g'}if(w)return{ok:false,msg:'C’est égal, mais pas encore réduit. '+WHY[w]}}
+  return{ok:true,msg:/\*/.test(s)?'Pense à supprimer les signes × inutiles.':''}}
+
+/* ---------- petits outils d’affichage ---------- */
+let gid=0;
+function chips(opts,ans,{fixed=false,why=''}={}){const id='g'+(gid++);const order=fixed?opts.map((_,i)=>i):shuffle(opts.map((_,i)=>i));
+  return `<span class="pick" data-id="${id}" data-ans="${ans}"${why?` data-why="${why.replace(/"/g,'&quot;')}"`:''} role="group">${order.map(i=>`<button type="button" data-v="${i}">${opts[i]}</button>`).join('')}</span>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.pick button');if(!b)return;const g=b.parentElement;if(g.classList.contains('lock'))return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+const num=(a,lab='Nombre')=>`<input class="num" data-acc="${a}" inputmode="numeric" autocomplete="off" aria-label="${lab}">`;
+const svgT=s=>String(s).replace(/[a-z]/g,mi).replace(/\+/g,' + ');
+const MF='font-family="Cambria Math,STIX Two Text,serif" font-size="20" fill="currentColor" text-anchor="middle"';
+const sqF=c=>`<div class="fig"><svg viewBox="0 0 260 190" role="img" aria-label="Carré de côté ${c}"><rect x="60" y="15" width="140" height="140" fill="#dcefe2" stroke="#2f7a4f" stroke-width="3"/><text x="130" y="182" ${MF}>${svgT(c)}</text><text x="228" y="90" ${MF}>${svgT(c)}</text></svg></div>`;
+const rcF=(L,l)=>`<div class="fig"><svg viewBox="0 0 300 170" role="img" aria-label="Rectangle de longueur ${L} et de largeur ${l}"><rect x="30" y="15" width="210" height="110" fill="#fde6e6" stroke="#c41e3a" stroke-width="3"/><text x="135" y="155" ${MF}>${svgT(L)}</text><text x="272" y="76" ${MF}>${svgT(l)}</text></svg></div>`;
+const compF=k=>`<div class="fig"><svg viewBox="0 0 300 180" role="img" aria-label="Figure formée d’un carré de côté x et d’un rectangle de côtés x et ${k}"><rect x="30" y="20" width="120" height="120" fill="#dcefe2" stroke="#2f7a4f" stroke-width="3"/><rect x="150" y="20" width="100" height="120" fill="#fbe9bf" stroke="#d99a1e" stroke-width="3"/><text x="90" y="166" ${MF}>${mi('x')}</text><text x="200" y="166" ${MF}>${k}</text><text x="16" y="86" ${MF}>${mi('x')}</text></svg></div>`;
+const sapinF=(k,m)=>`<div class="fig"><svg viewBox="0 0 300 230" role="img" aria-label="Sapin triangulaire de côtés ${k}x, ${k}x et x + ${m}"><polygon points="150,20 60,190 240,190" fill="#dcefe2" stroke="#2f7a4f" stroke-width="3"/><rect x="138" y="190" width="24" height="18" fill="#b98a5e"/><circle cx="150" cy="16" r="7" fill="#d99a1e"/><text x="76" y="100" ${MF}>${k}${mi('x')}</text><text x="226" y="100" ${MF}>${k}${mi('x')}</text><text x="150" y="226" ${MF}>${mi('x')} + ${m}</text></svg></div>`;
+const carteF=m=>`<div class="fig"><svg viewBox="0 0 300 160" role="img" aria-label="Carte de vœux rectangulaire de longueur x + ${m} et de largeur x"><rect x="40" y="20" width="210" height="100" rx="4" fill="#fde6e6" stroke="#c41e3a" stroke-width="3"/><text x="145" y="78" font-family="Fredoka,sans-serif" font-size="20" fill="#c41e3a" text-anchor="middle">Joyeux Noël</text><text x="145" y="148" ${MF}>${mi('x')} + ${m}</text><text x="272" y="76" ${MF}>${mi('x')}</text></svg></div>`;
+const prog=steps=>`<div class="prog"><b>🎄 Programme de calcul</b>${steps.map(s=>`<div>${s}</div>`).join('')}</div>`;
+
+/* termes [coef, lettres] : [3,'xx'] = 3x², [2,'ab'] = 2ab */
+const mono=f=>{const c={};for(const L of f)c[L]=(c[L]||0)+1;return Object.keys(c).sort().map(L=>L+(c[L]>1?'^'+c[L]:'')).join('')};
+const exS=T=>ps(T.map(([c,f])=>[c,mono(f)]));
+const tval=([c,f],V)=>c*[...f].reduce((p,L)=>p*V[L],1);
+const tot=(T,V)=>T.reduce((s,t)=>s+tval(t,V),0);
+const sg=(c,i)=>i?(c<0?' − ':' + '):(c<0?'−':'');
+const subL=(T,V,box)=>T.map(([c,f],i)=>{const a=Math.abs(c);if(!f)return sg(c,i)+a;const n={};for(const L of f)n[L]=(n[L]||0)+1;
+  const parts=Object.keys(n).map(L=>box(V[L])+(n[L]>1?'<sup>'+n[L]+'</sup>':''));if(a!==1)parts.unshift(a);return sg(c,i)+parts.join(' × ')}).join('');
+const needInter=T=>T.length>1&&T.some(([c,f])=>f&&(Math.abs(c)!==1||f.length>1));
+const interL=(T,V,box)=>T.map(([c,f],i)=>{const a=Math.abs(tval([c,f],V));return sg(c,i)+(f?box(a):a)}).join('');
+const Vtxt=V=>Object.keys(V).map(L=>fm(L+'='+V[L])).join(' et ');
+
+/* ---------- types de questions ---------- */
+const T=(q,t,v,o={})=>({k:'t',q,t,v,mode:'prod',sol:fm(o.s||t),...o});
+const M=(q,good,bads,expl)=>{const u=[];for(const b of bads)if(b!==good&&!u.includes(b))u.push(b);return{k:'m',q,good,bads:shuffle(u).slice(0,3),expl,sol:good}};
+const F=(q,form,sol,expl)=>({k:'f',q,form,sol,expl});
+
+/* ================= PARTIE 1 : PRODUIRE ================= */
+const TRn=`<span class="small" style="display:block">${N} est un nombre entier. Traduis par une expression littérale :</span>`;
+const MUL=[[2,'double'],[3,'triple'],[4,'quadruple']];
+const P1=[[
+ ()=>{const[k,w]=pick(MUL);return T(TRn+`Le ${w} de ${N}`,k+'n',['n'],{expl:`Le ${w} de ${N}, c’est ${k} × ${N} = ${fm(k+'n')}.`})},
+ ()=>{const m=R(2,12);return T(TRn+`La somme de ${N} et de ${m}`,'n+'+m,['n'],{expl:'La somme : on additionne.'})},
+ ()=>{const m=R(2,12);return T(TRn+`La différence entre ${N} et ${m}`,'n-'+m,['n'],{expl:'La différence : on soustrait, dans l’ordre de la phrase.'})},
+ ()=>{const m=R(2,12);return T(TRn+`Le produit de ${N} par ${m}`,m+'n',['n'],{expl:`Le produit : on multiplie. ${fm('n*'+m)} = ${fm(m+'n')}.`})},
+ ()=>T(TRn+`L’entier qui suit ${N}`,'n+1',['n'],{expl:`L’entier qui suit ${N} : on ajoute 1.`}),
+ ()=>T(TRn+`L’entier qui précède ${N}`,'n-1',['n'],{expl:`L’entier qui précède ${N} : on enlève 1.`}),
+ ()=>T(TRn+`Le carré de ${N}`,'n^2',['n'],{expl:`Le carré de ${N} : ${fm('n*n')} = ${fm('n^2')}.`}),
+ ()=>T(TRn+`La moitié de ${N}`,'n/2',['n'],{expl:'La moitié : on divise par 2.'})
+],[
+ ()=>{const[k,w]=pick(MUL),m=R(2,9);return T(TRn+`La somme du ${w} de ${N} et de ${m}`,k+'n+'+m,['n'],{expl:`Le ${w} de ${N} : ${fm(k+'n')}, puis on ajoute ${m}.`})},
+ ()=>{const m=R(2,9);return T(TRn+`Le double de la somme de ${N} et de ${m}`,`2(n+${m})`,['n'],{expl:`On calcule d’abord la somme ${fm('n+'+m)} : elle va entre parenthèses.`})},
+ ()=>T(TRn+`L’entier qui suit le double de ${N}`,'2n+1',['n'],{expl:`Le double : ${fm('2n')} ; l’entier qui suit : ${fm('2n+1')}.`}),
+ ()=>T(TRn+`L’entier qui précède le triple de ${N}`,'3n-1',['n'],{expl:`Le triple : ${fm('3n')} ; l’entier qui précède : ${fm('3n-1')}.`}),
+ ()=>{const m=R(2,9);return T(TRn+`La somme du carré de ${N} et de ${m}`,'n^2+'+m,['n'],{expl:`Le carré de ${N} : ${fm('n^2')}, puis on ajoute ${m}.`})},
+ ()=>T(TRn+`Le produit de ${N} par l’entier qui le suit`,'n(n+1)',['n'],{expl:`L’entier qui suit ${N} est ${fm('n+1')} : ${fm('n(n+1)')}.`}),
+ ()=>{const k=R(3,9);return T(`🎁 Un sachet contient ${X} papillotes. Combien y a-t-il de papillotes dans ${k} sachets ?`,k+'x',['x'],{pre:'Papillotes =',expl:`${k} fois ${X} : ${fm(k+'x')}.`})},
+ ()=>{const k=R(3,9),m=R(2,9);return T(`🎄 Une boule coûte ${fm('b')} euros. Écris le prix de ${k} boules et d’une étoile à ${m} euros.`,k+'b+'+m,['b'],{pre:'Prix =',expl:`${k} boules : ${fm(k+'b')}, plus l’étoile : ${fm(k+'b+'+m)}.`})},
+ ()=>{const k=R(2,9),m=R(2,9);return T(`Écris le résultat de ce programme en fonction de ${X}.`+prog([`Choisir un nombre ${X}`,`Le multiplier par ${k}`,`Ajouter ${m}`]),k+'x+'+m,['x'],{pre:'Résultat =',expl:`On obtient ${fm(k+'x')}, puis ${fm(k+'x+'+m)}.`})},
+ ()=>T(`Exprime l’aire de ce carré.`+sqF('c'),'c^2',['c'],{pre:fm('A')+' =',expl:`Aire du carré = côté × côté = ${fm('c*c')} = ${fm('c^2')}.`}),
+ ()=>T(`Exprime l’aire de ce rectangle.`+rcF('a','b'),'ab',['a','b'],{pre:fm('A')+' =',expl:`Aire du rectangle = longueur × largeur = ${fm('a*b')} = ${fm('ab')}.`}),
+ ()=>{const k=R(3,9);return T(`Exprime l’aire de ce rectangle.`+rcF('x',String(k)),k+'x',['x'],{pre:fm('A')+' =',expl:`${fm('x*'+k)} = ${fm(k+'x')}.`})}
+],[
+ ()=>{const k=R(2,4),m=R(2,9);return T(`Exprime le périmètre de ce sapin en fonction de ${X}, puis réduis.`+sapinF(k,m),`${2*k+1}x+${m}`,['x'],{red:1,pre:fm('P')+' =',expl:`${fm(k+'x+'+k+'x+x+'+m)} = ${fm((2*k+1)+'x+'+m)}.`})},
+ ()=>{const m=R(2,9);return T(`Exprime le périmètre de cette carte de vœux en fonction de ${X}, puis réduis.`+carteF(m),`4x+${2*m}`,['x'],{red:1,pre:fm('P')+' =',expl:`${fm('x+'+m+'+x+x+'+m+'+x')} = ${fm('4x+'+2*m)}.`})},
+ ()=>{const k=R(2,6),m=R(2,9);return T(`Écris le résultat de ce programme en fonction de ${X}, puis réduis.`+prog([`Choisir un nombre ${X}`,`Le multiplier par ${k}`,`Ajouter ${m}`,`Ajouter le nombre de départ`]),`${k+1}x+${m}`,['x'],{red:1,pre:'Résultat =',expl:`${fm(k+'x')} → ${fm(k+'x+'+m)} → ${fm(k+'x+'+m+'+x')} = ${fm((k+1)+'x+'+m)}.`})},
+ ()=>{const k=R(2,5),p=R(1,4),m=R(p+1,10);return T(`Écris le résultat de ce programme en fonction de ${X}, puis réduis.`+prog([`Choisir un nombre ${X}`,`Le multiplier par ${k}`,`Ajouter ${m}`,`Ajouter le double du nombre de départ`,`Soustraire ${p}`]),`${k+2}x+${m-p}`,['x'],{red:1,pre:'Résultat =',expl:`${fm(k+'x+'+m+'+2x-'+p)} = ${fm((k+2)+'x+'+(m-p))}.`})},
+ ()=>{const k=R(2,5),m=R(2,5);return T(`Exprime l’aire de ce rectangle en fonction de ${X}, puis réduis.`+rcF(k+'x',m+'x'),`${k*m}x^2`,['x'],{red:1,pre:fm('A')+' =',expl:`${fm(k+'x*'+m+'x')} = ${fm(k+'*'+m+'*x*x')} = ${fm(k*m+'x^2')}.`})},
+ ()=>{const k=R(2,5);return T(`Exprime l’aire de ce carré en fonction de ${X}, puis réduis.`+sqF(k+'x'),`${k*k}x^2`,['x'],{red:1,pre:fm('A')+' =',expl:`${fm(k+'x*'+k+'x')} = ${fm(k*k+'x^2')}.`})},
+ ()=>{const k=R(2,9);return T(`Exprime l’aire totale de cette figure en fonction de ${X}.`+compF(k),`x^2+${k}x`,['x'],{red:1,pre:fm('A')+' =',expl:`Carré : ${fm('x^2')} ; rectangle : ${fm(k+'x')}. Total : ${fm('x^2+'+k+'x')}.`})},
+ ()=>{const k=R(2,9);return T(`Exprime le périmètre de ce carré en fonction de ${X}, puis réduis.`+sqF('x+'+k),`4x+${4*k}`,['x'],{red:1,pre:fm('P')+' =',expl:`4 côtés : ${fm('x+'+k+'+x+'+k+'+x+'+k+'+x+'+k)} = ${fm('4x+'+4*k)}.`})}
+]];
+
+/* ================= PARTIE 2 : CALCULER (en colonnes) ================= */
+/* lvl 0 : cases à compléter · lvl 1 : une ligne par étape · lvl 2 : tout le calcul sur une ligne */
+const big=(val,k,sol)=>`<input class="big" data-val="${val}" data-k="${k}" data-sol="${esc(sol)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ton calcul">`;
+const plain=s=>String(s).replace(/<sup>2<\/sup>/g,'²').replace(/<[^>]+>/g,'');
+const colHTML=(name,V,L)=>`<div><div class="col"><span class="hd">Pour ${Vtxt(V)} :</span>${L.map(l=>`<span>${fm(name)}</span><span>=</span><span>${l}</span>`).join('')}</div></div>`;
+/* étapes d’un calcul : guided = lignes avec cases, plain = lignes rédigées */
+function stepsAuto(Tm,V){const box=v=>num(v,'Case à compléter'),txt=v=>String(v),g=[subL(Tm,V,box)],p=[plain(subL(Tm,V,txt))];
+  if(needInter(Tm)){g.push(interL(Tm,V,box));p.push(plain(interL(Tm,V,txt)))}g.push(box(tot(Tm,V)));p.push(String(tot(Tm,V)));return{g,p,val:tot(Tm,V)}}
+function calcCols(name,exprHTML,Vs,stepsFn,lvl){return `<div class="cols">${Vs.map(V=>{const s=stepsFn(V);
+  if(lvl===0)return colHTML(name,V,[exprHTML,...s.g]);
+  if(lvl===1)return colHTML(name,V,[exprHTML,...s.p.map((_,i)=>big(s.val,i===0?'first':i===s.p.length-1?'last':'line',s.p[i]))]);
+  return `<div><div class="col1"><span class="hd">Pour ${Vtxt(V)} :</span><span>${fm(name)} = ${exprHTML}</span>${s.p.map((t,i)=>big(s.val,i===0?'first':i===s.p.length-1?'last':'line',name+' = '+t).replace('<input ',`<input data-nm="${name}" `)).join('')}</div></div>`}).join('')}</div>`}
+const CONS=['Complète les cases.','Écris une étape par ligne : d’abord le remplacement, puis les calculs, jusqu’au résultat.','Écris toi-même chaque ligne du calcul, en commençant par « '+'${n}'+' = », une étape par ligne, jusqu’au résultat.'];
+function calcF(name,exprS_,Vs,stepsFn,lvl,ctx='',expl='On remplace la lettre par sa valeur, on rétablit les ×, puis on calcule : les carrés et les multiplications d’abord.'){
+  return F(`${ctx}Calcule ${fm(name)} = ${fm(exprS_)} pour ${Vs.map(Vtxt).join(', puis pour ')}. <span class="small">${CONS[lvl].replace('${n}',name)}</span>`,calcCols(name,fm(exprS_),Vs,stepsFn,lvl),
+   Vs.map(V=>{const s=stepsFn(V);return `${Vtxt(V)} : ${fm(name)} = ${s.p.join(' = ')}`}).join(' ; '),expl)}
+const calcQ=(name,Tm,Vs,lvl,ctx)=>calcF(name,exS(Tm),Vs,V=>stepsAuto(Tm,V),lvl,ctx);
+const vals=(L,k,a,b)=>shuffle([...Array(b-a+1)].map((_,i)=>a+i)).slice(0,k).map(v=>({[L]:v}));
+const NV=()=>diagMode?1:2;
+const parQ=(k,m,Vs,lvl)=>calcF('C',k+'(x+'+m+')',Vs,V=>{const box=v=>num(v,'Case à compléter');return{g:[`${k} × (${box(V.x)} + ${m})`,`${k} × ${box(V.x+m)}`,box(k*(V.x+m))],p:[`${k} × (${V.x} + ${m})`,`${k} × ${V.x+m}`,String(k*(V.x+m))],val:k*(V.x+m)}},lvl,'','On rétablit le × devant la parenthèse et on calcule d’abord ce qui est entre parenthèses.');
+const parX=(m,Vs,lvl)=>calcF('D','x(x+'+m+')',Vs,V=>{const box=v=>num(v,'Case à compléter'),r=V.x*(V.x+m);return{g:[`${box(V.x)} × (${box(V.x)} + ${m})`,`${box(V.x)} × ${box(V.x+m)}`,box(r)],p:[`${V.x} × (${V.x} + ${m})`,`${V.x} × ${V.x+m}`,String(r)],val:r}},lvl,'','On remplace chaque '+X+' par sa valeur, puis on calcule la parenthèse d’abord.');
+const P2=[[
+ ()=>{const k=R(2,9),m=R(1,9);return calcQ('A',[[k,'x'],[m,'']],vals('x',NV(),2,9),0)},
+ ()=>{const k=R(3,9),m=R(1,k-1);return calcQ('B',[[k,'x'],[-m,'']],vals('x',NV(),1,9),0)},
+ ()=>{const p=R(6,12),l=R(3,8);return calcQ('P',[[p,'n'],[l,'']],vals('n',NV(),2,6),0,`🎄 Une bûche coûte ${p} euros et la livraison ${l} euros. Le prix de ${N} bûches livrées est ${fm('P')} = ${fm(p+'n+'+l)}. `)},
+ ()=>{const c=R(2,4),m=R(1,9);return calcQ('E',[[c,'xx'],[m,'']],vals('x',NV(),2,5),0)},
+ ()=>parQ(R(2,6),R(1,6),vals('x',NV(),2,8),0),
+ ()=>calcQ('P',[[4,'x'],[6,'']],vals('x',NV(),5,15),0,`🎄 Le périmètre d’une carte de vœux est ${fm('P')} = ${fm('4x+6')}, en cm. `)
+],[
+ ()=>{const k=R(2,9),m=R(1,9);return calcQ('A',[[k,'x'],[m,'']],vals('x',NV(),2,9),1)},
+ ()=>{const c=R(2,4),m=R(1,9);return calcQ('B',[[c,'xx'],[m,'']],vals('x',NV(),2,5),1)},
+ ()=>{const k=R(2,6);return calcQ('E',[[1,'xx'],[k,'x']],vals('x',NV(),2,6),1)},
+ ()=>parQ(R(2,6),R(1,6),vals('x',NV(),2,8),1),
+ ()=>{const k=R(2,5);return calcQ('A',[[k,'xx']],vals('x',NV(),2,6),1,`🎁 L’aire d’un paquet cadeau rectangulaire est ${fm('A')} = ${fm(k+'x^2')}, en cm². `)},
+ ()=>{const k=R(2,5),p=R(2,5),m=R(1,2*k);return calcQ('F',[[k,'x'],[-m,''],[p,'x']],vals('x',NV(),2,6),1)}
+],[
+ ()=>{const k=R(2,5),Vs=[0,1].slice(0,NV()).map(()=>({a:R(2,6),b:R(2,6)}));return calcQ('A',[[k,'ab']],Vs,2)},
+ ()=>{const k=R(2,6),m=R(2,6),Vs=[0,1].slice(0,NV()).map(()=>({a:R(1,6),b:R(1,6)}));return calcQ('B',[[k,'a'],[m,'b']],Vs,2)},
+ ()=>parX(R(1,5),vals('x',NV(),2,7),2),
+ ()=>{const k=R(2,3),m=R(2,6),p=R(1,9),Tm=[[k,'xx'],[-m,'x'],[p,'']];const Vs=vals('x',NV(),2,6).filter(V=>tot(Tm,V)>0);return calcQ('C',Tm,Vs.length?Vs:[{x:6}],2)},
+ ()=>{const Vs=[0,1].slice(0,NV()).map(()=>({x:R(1,6),y:R(1,6)}));return calcQ('E',[[1,'xx'],[1,'yy']],Vs,2)},
+ ()=>parQ(R(2,6),R(1,6),vals('x',NV(),2,8),2)
+]];
+
+/* ================= PARTIE 3 : SIMPLIFIER ================= */
+const SQ='Simplifie l’expression : ';
+const S=(e,t,v,expl)=>T(SQ+`<span class="expr">${fm(e)}</span>`,t,v,{mode:'simp',expl});
+const P3=[[
+ ()=>{const k=R(2,9),L=pick(['n','x','a','y']);return S(k+'*'+L,k+L,[L],'On supprime le × devant la lettre.')},
+ ()=>{const[a,b]=shuffle(['a','b','x','y']);return S(a+'*'+b,a+b,[a,b],'On supprime le × entre deux lettres.')},
+ ()=>{const k=R(2,9),L=pick(['y','t','x']);return S(L+'*'+k,k+L,[L],'On écrit le nombre devant la lettre.')},
+ ()=>{const L=pick(['x','a','n']);return S('1*'+L,L,[L],'On n’écrit pas le 1.')},
+ ()=>{const a=R(2,9),b=R(2,9);return M(`Que vaut ${a} × ${b} ?`,String(a*b),[`${a}${b}`,String(a+b),`${b}${a}`],'Entre deux nombres, on ne supprime jamais le × : on calcule.')},
+ ()=>{const k=R(2,9);return M(`L’égalité ${fm('a*'+k)} = ${fm(k+'a')} est-elle vraie ?`,'Vrai',['Faux'],'Vrai : on supprime le × et on écrit le nombre devant la lettre.')},
+ ()=>{const k=R(2,9),m=R(2,9);return S(k+'+x*'+m,`${k}+${m}x`,['x'],'Seul le × disparaît ; le + reste.')},
+ ()=>{const k=R(2,9),m=R(1,9);return S(k+'*t+'+m,`${k}t+${m}`,['t'],'On supprime le × ; le + reste.')},
+ ()=>{const k=R(2,9);return S('x*y+'+k,`xy+${k}`,['x','y'],'On supprime le × entre les deux lettres.')},
+ ()=>{const k=R(2,9);return M(`Quelle est l’écriture simplifiée de ${fm('t*'+k)} ?`,fm(k+'t'),[fm('t'+k),fm(k+'+t'),String(k)+String(k)],'On écrit le nombre devant la lettre : '+fm(k+'t')+'.')},
+ ()=>{const k=R(2,9),m=R(1,9);return S(k+'*n-'+m,`${k}n-${m}`,['n'],'On supprime le × ; le − reste.')}
+],[
+ ()=>{const k=R(2,9);return S('a*b*'+k,k+'ab',['a','b'],'On supprime les × et on écrit le nombre devant.')},
+ ()=>{const L=pick(['x','y','t']);return S(L+'*'+L,L+'^2',[L],`${fm(L+'*'+L)} = ${fm(L+'^2')}.`)},
+ ()=>{const k=R(2,9);return S('x*x*'+k,k+'x^2',['x'],`${fm('x*x')} = ${fm('x^2')}, et le nombre se place devant.`)},
+ ()=>{const k=R(2,9),m=R(1,9);return S(k+'*(x+'+m+')',`${k}(x+${m})`,['x'],'On supprime seulement le × devant la parenthèse.')},
+ ()=>S('(a+b)*(a-b)','(a+b)(a-b)',['a','b'],'On supprime le × entre les deux parenthèses.'),
+ ()=>M(`Que vaut ${fm('x*x')} ?`,fm('x^2'),[fm('2x'),fm('xx'),fm('x+x')],`${fm('x*x')} = ${fm('x^2')} ; c’est ${fm('x+x')} qui vaut ${fm('2x')}.`),
+ ()=>{const k=R(2,9);return S(k+'*a*a*b',k+'a^2b',['a','b'],`${fm('a*a')} = ${fm('a^2')} : on obtient ${fm(k+'a^2b')}.`)},
+ ()=>{const k=R(2,9);return S('y*'+k+'*y',k+'y^2',['y'],`Le nombre devant, et ${fm('y*y')} = ${fm('y^2')}.`)},
+ ()=>{const k=R(2,9),m=R(1,9),p=R(1,9);return S(k+'*(x+'+m+')+'+p,`${k}(x+${m})+${p}`,['x'],'On supprime le × devant la parenthèse ; le reste ne change pas.')},
+ ()=>M(`L’égalité ${fm('2*(x+1)=2x+1')} est-elle vraie ?`,'Faux',['Vrai'],'Faux : en simplifiant, on obtient '+fm('2(x+1)')+' ; on ne peut pas enlever les parenthèses.'),
+ ()=>{const k=R(2,9);return S('x*'+k+'*y',k+'xy',['x','y'],'Le nombre devant, puis les lettres : '+fm(k+'xy')+'.')}
+],[
+ ()=>{const k=R(2,9),m=R(2,9);return S('t*'+k+'+'+m+'*y',`${k}t+${m}y`,['t','y'],'On supprime chaque ×, le nombre devant la lettre.')},
+ ()=>{const k=R(2,9);return S('y*y+y*'+k,`y^2+${k}y`,['y'],`${fm('y*y')} = ${fm('y^2')} et ${fm('y*'+k)} = ${fm(k+'y')}.`)},
+ ()=>{const k=R(2,9);return S('a*b*'+k+'+x*x',`${k}ab+x^2`,['a','b','x'],'Deux simplifications : '+fm(k+'ab')+' et '+fm('x^2')+'.')},
+ ()=>{const k=R(2,9),m=R(1,9),p=R(2,9);return S(k+'*(x+'+m+')-y*'+p,`${k}(x+${m})-${p}y`,['x','y'],'On supprime le × devant la parenthèse et devant la lettre.')},
+ ()=>{const k=R(2,9);return M(`Rétablis les signes × : ${fm(k+'ab')} =`,fm(k+'*a*b'),[fm(k+'+a+b'),fm(k+'*ab*'),fm(k+'*a+b')],`${fm(k+'ab')} = ${fm(k+'*a*b')}.`)},
+ ()=>{const k=R(2,9);return M(`Rétablis les signes × : ${fm(k+'x^2')} =`,fm(k+'*x*x'),[fm(k+'*x*2'),fm(k+'*2*x'),fm(k+'+x+x')],`${fm('x^2')} = ${fm('x*x')}.`)},
+ ()=>M(`Quelle égalité est <b>fausse</b> ?`,fm('5+x=5x'),[fm('5*x=5x'),fm('x*5=5x'),fm('5*(x+1)=5(x+1)')],'On ne supprime que les signes ×, jamais les signes +.'),
+ ()=>{const k=R(2,9);return S('x*x-'+k+'*x*y',`x^2-${k}xy`,['x','y'],`${fm('x*x')} = ${fm('x^2')} et ${fm(k+'*x*y')} = ${fm(k+'xy')}.`)},
+ ()=>{const k=R(2,9),m=R(1,9);return M(`Rétablis les signes × : ${fm(k+'(x+'+m+')')} =`,fm(k+'*(x+'+m+')'),[fm(k+'*x+'+m),fm(k+'+(x+'+m+')'),fm(k+'*x*'+m)],'Le × était devant la parenthèse.')},
+ ()=>{const k=R(1,9),m=R(1,9);return S('(x+'+k+')*(x+'+m+')',`(x+${k})(x+${m})`,['x'],'On supprime le × entre les deux parenthèses.')},
+ ()=>{const k=R(2,9),m=R(2,9);return S(k+'*x*x+'+m+'*y',`${k}x^2+${m}y`,['x','y'],`${fm(k+'x^2')} et ${fm(m+'y')}.`)}
+]];
+
+/* ================= PARTIE 4 : RÉDUIRE ================= */
+const RQ='Réduis l’expression : ',RS='Simplifie, puis réduis : ';
+const Rd=(intro,e,t,v,expl)=>T(intro+`<span class="expr">${fm(e)}</span>`,t,v,{red:1,expl});
+const LR=()=>pick(['x','a','y','t']);
+const P4=[[
+ ()=>{const l=LR(),k=R(2,9),m=R(2,9);return Rd(RQ,k+l+'+'+m+l,(k+m)+l,[l],`${k} + ${m} = ${k+m}.`)},
+ ()=>{const l=LR(),k=R(2,9);return Rd(RQ,l+'+'+k+l,(k+1)+l,[l],`${fm(l)} = ${fm('1'+l)}, donc 1 + ${k} = ${k+1}.`)},
+ ()=>{const l=LR(),k=R(6,14),m=R(2,k-2);return Rd(RQ,k+l+'-'+m+l,(k-m)+l,[l],`${k} − ${m} = ${k-m}.`)},
+ ()=>{const l=LR(),k=R(2,6),m=R(2,6);return Rd(RQ,k+l+'+'+l+'+'+m+l,(k+m+1)+l,[l],`${k} + 1 + ${m} = ${k+m+1}.`)},
+ ()=>{const l=LR();return M(`${fm(l+'+'+l)} = ?`,fm('2'+l),[fm(l+'^2'),fm(l+l),'2'],`1 + 1 = 2 : ${fm(l+'+'+l)} = ${fm('2'+l)}, et pas ${fm(l+'^2')}.`)},
+ ()=>{const l=LR(),k=R(3,9);return Rd(RQ,k+l+'-'+l,(k-1)+l,[l],`${fm(l)} = ${fm('1'+l)}, donc ${k} − 1 = ${k-1}.`)},
+ ()=>{const l=LR(),k=R(5,9),m=R(2,6),p=R(1,k+m-2);return Rd(RQ,k+l+'+'+m+l+'-'+p+l,(k+m-p)+l,[l],`${k} + ${m} − ${p} = ${k+m-p}.`)},
+ ()=>{const l=LR();return Rd(RQ,l+'+'+l+'+'+l,'3'+l,[l],`1 + 1 + 1 = 3 : ${fm('3'+l)}, et pas ${fm(l+'^3')}.`)}
+],[
+ ()=>{const l=LR(),k=R(2,9),m=R(2,9),a=R(1,9),b=R(1,9);return Rd(RQ,k+l+'+'+a+'+'+m+l+'+'+b,ps([[k+m,l],[a+b,'']]),[l],'Les '+fm(l)+' ensemble, les nombres ensemble.')},
+ ()=>{const l=LR(),k=R(2,9),a=R(2,9),b=R(2,9);return Rd(RQ,a+'+'+k+l+'+'+b,ps([[k,l],[a+b,'']]),[l],`Les nombres : ${a} + ${b} = ${a+b}.`)},
+ ()=>{const l=LR(),k=R(2,9),a=R(2,9);return Rd(RQ,k+l+'+'+a+'-'+k+l,String(a),[l],`${fm(k+l+'-'+k+l)} = 0.`)},
+ ()=>{const k=R(2,6),m=R(2,9),n=R(2,6);return Rd(RQ,k+'x^2+'+m+'x+'+n+'x^2',ps([[k+n,'x^2'],[m,'x']]),['x'],`Les ${fm('x^2')} ensemble ; ${fm(m+'x')} n’est pas de même nature.`)},
+ ()=>{const k=R(2,9),a=R(1,9);return M(`Que peut-on dire de ${fm(k+'c+'+a)} ?`,'Elle est déjà réduite.',[`Elle vaut ${fm((k+a)+'c')}.`,`Elle vaut ${k+a}.`,`Elle vaut ${fm((k+a)+'c^2')}.`],'Un terme en '+fm('c')+' et un nombre ne sont pas de même nature.')},
+ ()=>{const l=LR(),k=R(6,12),m=R(2,k-2),a=R(1,9);return Rd(RQ,k+l+'-'+m+l+'+'+a,ps([[k-m,l],[a,'']]),[l],`${k} − ${m} = ${k-m} ; ${a} reste seul.`)},
+ ()=>{const l=LR(),k=R(2,9),b=R(1,6),a=R(b+1,12);return Rd(RQ,a+'+'+k+l+'-'+b,ps([[k,l],[a-b,'']]),[l],`Les nombres : ${a} − ${b} = ${a-b}.`)},
+ ()=>{const k=R(2,6),m=R(2,6),a=R(1,9);return Rd(RQ,k+'x^2+'+a+'+'+m+'x^2',ps([[k+m,'x^2'],[a,'']]),['x'],`Les ${fm('x^2')} ensemble : ${k} + ${m} = ${k+m}.`)}
+],[
+ ()=>{const l=LR(),k=R(2,9),m=R(2,9);return Rd(RQ,k+'*'+l+'*'+m,(k*m)+l,[l],`Dans un produit, on multiplie les nombres : ${k} × ${m} = ${k*m}.`)},
+ ()=>{const l=LR(),k=R(2,9),m=R(2,9);return Rd(RQ,k+l+'*'+m+l,(k*m)+l+'^2',[l],`${k} × ${m} = ${k*m} et ${fm(l+'*'+l)} = ${fm(l+'^2')}.`)},
+ ()=>{const k=R(2,9),m=R(2,9);return Rd(RQ,k+'x*'+m,(k*m)+'x',['x'],`Dans un produit, on multiplie les nombres : ${k} × ${m} = ${k*m}.`)},
+ ()=>{const k=R(2,7),m=R(2,7),n=R(2,7),q=R(2,7);return Rd(RQ,k+'a+'+m+'b+'+n+'a+'+q+'b',ps([[k+n,'a'],[m+q,'b']]),['a','b'],'Les '+fm('a')+' ensemble, les '+fm('b')+' ensemble.')},
+ ()=>Rd(RQ,'x^2+x+x^2','2x^2+x',['x'],`${fm('x^2+x^2')} = ${fm('2x^2')} ; ${X} reste seul.`),
+ ()=>M('Quelle égalité est <b>fausse</b> ?',pick([fm('x+x=x^2'),fm('3x+2=5x'),fm('x^2+x=x^3')]),[fm('4x+3x=7x'),fm('2x*3x=6x^2'),fm('5y-5y=0'),fm('x+2x=3x')],'Seuls les termes de même nature se regroupent, et '+fm('x+x')+' = '+fm('2x')+'.'),
+ ()=>{const k=R(2,6),m=R(2,6);return Rd(RQ,k+'a*'+m+'b',(k*m)+'ab',['a','b'],`${k} × ${m} = ${k*m}, et ${fm('a*b')} = ${fm('ab')}.`)},
+ ()=>{const k=R(2,9),m=R(2,9);return Rd(RQ,k+'ab+'+m+'ab',(k+m)+'ab',['a','b'],`Les ${fm('ab')} sont de même nature : ${k} + ${m} = ${k+m}.`)}
+],[
+ ()=>{const k=R(2,9),m=R(2,9);return Rd(RS,k+'*x*t+'+m+'*x*t',(k+m)+'xt',['t','x'],`${fm(k+'xt+'+m+'xt')} : les ${fm('xt')} sont de même nature, ${k} + ${m} = ${k+m}.`)},
+ ()=>{const k=R(2,9),m=R(2,9);return Rd(RS,k+'*x*x+'+m+'*x+x*x',ps([[k+1,'x^2'],[m,'x']]),['x'],`${fm(k+'x^2+'+m+'x+x^2')} = ${fm(ps([[k+1,'x^2'],[m,'x']]))}.`)},
+ ()=>{const k=R(2,9),m=R(2,9);return Rd(RS,'a*b*'+k+'+'+m+'*b*a',(k+m)+'ab',['a','b'],`${fm('ab')} et ${fm('ba')} sont de même nature : ${fm(k+'ab+'+m+'ab')} = ${fm((k+m)+'ab')}.`)},
+ ()=>{const k=R(2,5),m=R(2,5),p=R(2,9);return Rd(RS,k+'x*'+m+'+'+p+'*x',(k*m+p)+'x',['x'],`${fm(k+'x*'+m)} = ${fm(k*m+'x')}, puis ${k*m} + ${p} = ${k*m+p}.`)},
+ ()=>{const m=R(2,6),k=R(m+2,12);return Rd(RS,k+'*y*y-'+m+'*y*y+y',ps([[k-m,'y^2'],[1,'y']]),['y'],`${fm(k+'y^2-'+m+'y^2')} = ${fm((k-m)+'y^2')} ; ${fm('y')} reste seul.`)},
+ ()=>{const k=R(2,5),m=R(2,5),p=R(2,9);return Rd(RS,k+'x*'+m+'x+'+p+'*x*x',(k*m+p)+'x^2',['x'],`${fm(k+'x*'+m+'x')} = ${fm(k*m+'x^2')} et ${fm(p+'*x*x')} = ${fm(p+'x^2')}.`)},
+ ()=>{const k=R(2,9),m=R(2,9),p=R(2,9),q=R(1,9);return Rd(RS,k+'*a+b*'+m+'+a*'+p+'+'+q,ps([[k+p,'a'],[m,'b'],[q,'']]),['a','b'],`Les ${fm('a')} : ${k} + ${p} = ${k+p} ; ${fm(m+'b')} et ${q} restent seuls.`)},
+ ()=>{const m=R(2,6),k=R(m+2,12);return Rd(RS,'x*'+k+'*y-y*x*'+m,(k-m)+'xy',['x','y'],`${fm(k+'xy-'+m+'xy')} = ${fm((k-m)+'xy')}.`)},
+ ()=>{const k=R(2,9),m=R(1,9),p=R(2,6),q=R(2,9);return Rd(RS,k+'*x+'+m+'+'+p+'*x*x+'+q+'*x',ps([[p,'x^2'],[k+q,'x'],[m,'']]),['x'],`Trois natures : ${fm(p+'x^2')}, les ${X} (${k} + ${q} = ${k+q}) et ${m}.`)}
+]];
+
+/* ================= PARTIE 5 : TESTER UNE ÉGALITÉ ================= */
+const memS=Tm=>exS(Tm).replace(/\^2/g,'²').replace(/-/g,' − ').replace(/\+/g,' + ');
+const chainP=(Tm,V)=>{const t=v=>String(v),p=[plain(subL(Tm,V,t))];if(needInter(Tm))p.push(plain(interL(Tm,V,t)));p.push(String(tot(Tm,V)));return p.join(' = ')};
+const isConst=Tm=>Tm.every(([c,f])=>!f);
+/* lvl 0 : je remplace et je calcule (cases) · lvl 1 : calcul et résultat · lvl 2 : toute la démarche */
+function testCol(Lt,Rt,L,v,lvl){const V={[L]:v},a=tot(Lt,V),b=tot(Rt,V),eq=a===b;
+  const box=x=>num(x,'Case à compléter');
+  const line=(Tm,cls,val)=>isConst(Tm)?`<div class="row"><span class="${cls}">${fm(exS(Tm))}</span><span class="small">(ce membre ne contient pas la lettre : rien à calculer)</span></div>`
+    :`<div class="row"><span class="${cls}">${fm(exS(Tm))}</span> = ${lvl===0?subL(Tm,V,box)+' = '+box(val):big(val,'chain',chainP(Tm,V))}</div>`;
+  const mem=Tm=>`<div class="row">${big(0,'member',memS(Tm)+' = '+chainP(Tm,V)).replace('<input ',`<input data-l="${L}" data-v="${v}" data-ex="${exS(Lt)}|${exS(Rt)}" data-vals="${a}|${b}" `)}</div>`;
+  return `<div><p>Est-elle vraie pour ${fm(L)} = <span class="tv">${v}</span> ?</p>${lvl===2?mem(Lt)+mem(Rt):line(Lt,'tl',a)+line(Rt,'tr',b)}
+  <div class="row">Donc l’égalité est ${chips(['vraie','fausse'],eq?0:1,{fixed:true})} <span style="white-space:nowrap">pour ${fm(L)} = ${v}.</span></div></div>`}
+const pos=(g,L)=>[g.s,g.w].every(v=>tot(g.Lt,{[L]:v})>0&&tot(g.Rt,{[L]:v})>0);
+const other=s=>{const o=[s-2,s-1,s+1,s+2,s+3].filter(v=>v>=1);return pick(o)};
+/* types d’égalités : chacun renvoie Lt, Rt, s (valeur qui rend vraie), w (une autre valeur) */
+const EQ={
+ lin:L=>{for(;;){const a=R(2,7),c=R(2,7);if(a===c)continue;const s=R(1,6),b=pick([-1,1])*R(1,9),d=b+(a-c)*s;if(!d||Math.abs(d)>20)continue;const g={Lt:[[a,L],[b,'']],Rt:[[c,L],[d,'']],s,w:other(s)};if(pos(g,L))return g}},
+ sansCst:L=>{for(;;){const a=R(2,6),c=R(a+1,9),s=R(1,6),b=(c-a)*s;const g={Lt:[[b,''],[a,L]],Rt:[[c,L]],s,w:other(s)};if(b<=30&&pos(g,L))return g}},
+ cst:L=>{const a=R(2,9),b=R(1,9),s=R(2,7);const g={Lt:[[a,L],[-b,'']],Rt:[[a*s-b,'']],s,w:other(s)};return pos(g,L)?g:EQ.cst(L)},
+ cstG:L=>{const a=R(2,9),b=R(1,9),s=R(1,7);return{Lt:[[a*s+b,'']],Rt:[[a,L],[b,'']],s,w:other(s)}},
+ carre:L=>{const p=R(1,3),q=R(p+1,5);return{Lt:[[1,L+L],[p*q,'']],Rt:[[p+q,L]],s:pick([p,q]),w:pick([1,2,3,4,5,6].filter(v=>v!==p&&v!==q))}},
+ carre2:L=>{const k=R(2,7);return{Lt:[[1,L+L]],Rt:[[k,L]],s:k,w:pick([1,2,3,4,5,6,7,8].filter(v=>v!==k))}}};
+const INTRO=['Le lutin Elio a écrit cette égalité sur le tableau de l’atelier :','Sur la lettre au Père Noël, on lit l’égalité :','La Mère Noël propose l’égalité :','Dans le traîneau, on a trouvé l’égalité :','Sur l’étiquette d’un cadeau, on lit :','Le renne Tornade a griffonné dans la neige :'];
+const TCONS=['Remplace la lettre, puis calcule.','Écris le calcul de chaque membre et son résultat, avec les signes =.','Écris toute la démarche : sur chaque ligne, un membre de l’égalité, son calcul et son résultat.'];
+const eqH=(Lt,Rt)=>`<span class="tl">${fm(exS(Lt))}</span> = <span class="tr">${fm(exS(Rt))}</span>`;
+function testQ(type,L,lvl){const g=EQ[type](L),v=Math.random()<.5?g.s:g.w,V={[L]:v},a=tot(g.Lt,V),b=tot(g.Rt,V);
+  return F(`${pick(INTRO)}<br>${eqH(g.Lt,g.Rt)}<span class="small">${TCONS[lvl]}</span>`,`<div class="cols">${testCol(g.Lt,g.Rt,L,v,lvl)}</div>`,
+   `${fm(L+'='+v)} : ${a} et ${b}, donc ${a===b?'vraie':'fausse'}`,'On calcule séparément chaque membre, puis on compare : mêmes résultats → vraie ; résultats différents → fausse.')}
+const P5=[[
+ ()=>testQ('lin','x',0),()=>testQ('sansCst','n',0),()=>testQ('cst','t',0),()=>testQ('cstG','a',0),()=>testQ('carre','x',0),()=>testQ('carre2','y',0)
+],[
+ ()=>testQ('lin','n',1),()=>testQ('sansCst','x',1),()=>testQ('cst','a',1),()=>testQ('cstG','t',1),()=>testQ('carre','y',1),()=>testQ('carre2','x',1)
+],[
+ ()=>testQ('lin','x',2),()=>testQ('sansCst','t',2),()=>testQ('carre','x',2),()=>testQ('carre2','n',2),
+ ()=>{const g=EQ.lin('x'),others=shuffle([1,2,3,4,5,6,7].filter(v=>v!==g.s)).slice(0,3);return M(`Pour quelle valeur de ${X} l’égalité ${eqH(g.Lt,g.Rt)} est-elle vraie ? <span class="small">Teste au brouillon.</span>`,fm('x='+g.s),others.map(v=>fm('x='+v)),`Pour ${fm('x='+g.s)}, les deux membres valent ${tot(g.Lt,{x:g.s})}.`)},
+ ()=>M(`L’égalité ${fm('3x-5=5x-9')} est vraie pour ${fm('x=2')}. Est-elle vraie pour toutes les valeurs de ${X} ?`,`Non : pour ${fm('x=4')}, on trouve 7 et 11.`,['Oui : une valeur suffit pour le prouver.','On ne peut pas savoir.'],'Une égalité peut être vraie pour une valeur et fausse pour une autre.')
+]];
+
+/* ================= définition des parties ================= */
+const PD=[
+ {id:'produire',name:'Produire',title:'Partie 1 · Produire une expression littérale',n:8,g:P1,
+  lead:'Au pôle Nord, les lutins ont besoin de toi pour écrire leurs calculs avec des lettres.',
+  d:['Traduire une phrase simple','Phrases composées, programmes, aires','Programmes, périmètres et aires à réduire']},
+ {id:'calculer',name:'Calculer',title:'Partie 2 · Calculer une expression littérale',n:6,g:P2,
+  lead:'Pour calculer une expression, on remplace la lettre par sa valeur, on rétablit les signes ×, puis on calcule. On présente le calcul en colonne. Plus tu avances, plus tu écris toi-même ton calcul.',
+  d:['Je complète les cases','J’écris chaque étape, ligne par ligne','J’écris seul chaque ligne du calcul']},
+ {id:'simplifier',name:'Simplifier',title:'Partie 3 · Simplifier une expression littérale',n:10,g:P3,
+  lead:'Simplifier, c’est supprimer les signes × quand c’est possible. Ici, les séries comptent 10 questions.',
+  d:['Supprimer un ×','Plusieurs ×, carrés, parenthèses','Expressions complètes, rétablir les ×']},
+ {id:'reduire',name:'Réduire',title:'Partie 4 · Réduire une expression littérale',n:8,g:P4,
+  lead:'Réduire, c’est écrire l’expression avec le moins de termes possibles : on ne regroupe que les termes de même nature, comme les cadeaux dans la hotte. Après la ceinture rouge, relève le défi de la ceinture noire : simplifier et réduire !',
+  d:['Une seule lettre','Lettres et nombres seuls','Produits, deux lettres, pièges','Défi : simplifier et réduire']},
+ {id:'tester',name:'Tester une égalité',title:'Partie 5 · Tester une égalité',n:6,g:P5,
+  lead:'On calcule séparément chaque membre en remplaçant la lettre par la valeur, puis on compare les deux résultats. Plus tu avances, moins la page t’aide.',
+  d:['Je remplace et je calcule','J’écris le calcul et le résultat','J’écris toute la démarche, seul']}];
+
+/* rappels */
+const RAP={
+produire:()=>`<div class="box gr"><span class="tag">Le vocabulaire</span><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 20px">${[['La somme de '+N+' et de 3',fm('n+3')],['La différence entre '+N+' et 3',fm('n-3')],['Le produit de '+N+' par 3',fm('3n')],['La moitié de '+N,fm('n/2')],['Le double de '+N,fm('2n')],['Le triple de '+N,fm('3n')],['Le carré de '+N,fm('n^2')],['L’entier qui suit '+N,fm('n+1')],['L’entier qui précède '+N,fm('n-1')],['Aire d’un carré de côté '+fm('c'),fm('c^2')],['Aire d’un rectangle '+fm('L')+' sur '+fm('l'),fm('L*l')],['Périmètre','somme des côtés']].map(([a,b])=>`<span>${a} → <b>${b}</b></span>`).join('')}</div></div>
+<div class="box or"><span class="tag">Exemple · programme de calcul</span>${prog(['Choisir un nombre '+X,'Le multiplier par 4','Ajouter 3','Ajouter le nombre de départ'])}<p>On écrit chaque étape : ${fm('4x')} → ${fm('4x+3')} → ${fm('4x+3+x')}. Résultat réduit : <b>${fm('5x+3')}</b>.</p></div>`,
+calculer:()=>{const S=(x)=>`<b class="tv">${x}</b>`;const c=(v)=>colHTML('A',{x:v},[fm('4x+7'),`4 × ${S(v)} + 7`,`${4*v} + 7`,`${4*v+7}`]);
+ return `<div class="box or"><span class="tag">Exemple</span><p>Calculer ${fm('A')} = ${fm('4x+7')} pour ${fm('x=3')}, puis pour ${fm('x=5')}.</p><div class="cols">${c(3)}${c(5)}</div>
+</div>`},
+simplifier:()=>`<div class="box gr"><span class="tag">Les règles</span>${[
+ `On peut supprimer le × devant une lettre : ${fm('3*x')} = ${fm('3x')} et ${fm('a*b')} = ${fm('ab')}.`,
+ `On peut supprimer le × devant une parenthèse : ${fm('5*(x+2)')} = ${fm('5(x+2)')}.`,
+ `On écrit le nombre devant la lettre : ${fm('y*4')} = ${fm('4y')}.`,
+ `${fm('x*x')} = ${fm('x^2')} et ${fm('1*x')} = ${X}.`,
+ `<b>On ne supprime jamais le × entre deux nombres</b> : 3 × 4 = 12, pas 34 !`].map(t=>`<p>🎄 ${t}</p>`).join('')}</div>`,
+reduire:()=>`<div class="box gr"><span class="tag">La hotte du Père Noël</span>
+ <div class="hwrapone"><div class="hotte one" role="img" aria-label="3 cadeaux + 2 boules de Noël + 4 cadeaux + 1 boule de Noël = 7 cadeaux + 3 boules de Noël"><span class="grp"><span class="f">🎁🎁🎁</span><small>3 cadeaux</small></span><span class="plus">+</span><span class="grp"><span class="f"><svg class="bou" viewBox="0 0 24 28" aria-hidden="true"><rect x="9" y="1" width="6" height="5" rx="1" fill="#d99a1e"/><circle cx="12" cy="17" r="10" fill="#c41e3a"/><path d="M5 15 Q12 20 19 15" stroke="#fbe9bf" stroke-width="1.8" fill="none"/><circle cx="8.5" cy="12.5" r="2.2" fill="#ffffff88"/></svg><svg class="bou" viewBox="0 0 24 28" aria-hidden="true"><rect x="9" y="1" width="6" height="5" rx="1" fill="#d99a1e"/><circle cx="12" cy="17" r="10" fill="#c41e3a"/><path d="M5 15 Q12 20 19 15" stroke="#fbe9bf" stroke-width="1.8" fill="none"/><circle cx="8.5" cy="12.5" r="2.2" fill="#ffffff88"/></svg></span><small>2 boules de Noël</small></span><span class="plus">+</span><span class="grp"><span class="f">🎁🎁🎁🎁</span><small>4 cadeaux</small></span><span class="plus">+</span><span class="grp"><span class="f"><svg class="bou" viewBox="0 0 24 28" aria-hidden="true"><rect x="9" y="1" width="6" height="5" rx="1" fill="#d99a1e"/><circle cx="12" cy="17" r="10" fill="#c41e3a"/><path d="M5 15 Q12 20 19 15" stroke="#fbe9bf" stroke-width="1.8" fill="none"/><circle cx="8.5" cy="12.5" r="2.2" fill="#ffffff88"/></svg></span><small>1 boule de Noël</small></span><span class="plus">=</span><span class="grp res"><span class="f">🎁🎁🎁🎁🎁🎁🎁</span><small>7 cadeaux</small></span><span class="plus">+</span><span class="grp res"><span class="f"><svg class="bou" viewBox="0 0 24 28" aria-hidden="true"><rect x="9" y="1" width="6" height="5" rx="1" fill="#d99a1e"/><circle cx="12" cy="17" r="10" fill="#c41e3a"/><path d="M5 15 Q12 20 19 15" stroke="#fbe9bf" stroke-width="1.8" fill="none"/><circle cx="8.5" cy="12.5" r="2.2" fill="#ffffff88"/></svg><svg class="bou" viewBox="0 0 24 28" aria-hidden="true"><rect x="9" y="1" width="6" height="5" rx="1" fill="#d99a1e"/><circle cx="12" cy="17" r="10" fill="#c41e3a"/><path d="M5 15 Q12 20 19 15" stroke="#fbe9bf" stroke-width="1.8" fill="none"/><circle cx="8.5" cy="12.5" r="2.2" fill="#ffffff88"/></svg><svg class="bou" viewBox="0 0 24 28" aria-hidden="true"><rect x="9" y="1" width="6" height="5" rx="1" fill="#d99a1e"/><circle cx="12" cy="17" r="10" fill="#c41e3a"/><path d="M5 15 Q12 20 19 15" stroke="#fbe9bf" stroke-width="1.8" fill="none"/><circle cx="8.5" cy="12.5" r="2.2" fill="#ffffff88"/></svg></span><small>3 boules de Noël</small></span></div></div>
+ <p>Avec des lettres (${fm('c')} pour un cadeau, ${fm('b')} pour une boule) : ${fm('3c+2b+4c+b')} = <b>${fm('7c+3b')}</b></p>
+ <p style="margin-top:12px"><b>On retient :</b></p>
+ <p>🎄 ${fm('x+x')} = ${fm('2x')} (et pas ${fm('x^2')})</p>
+ <p>🎄 ${fm('4x+5')} ne se réduit pas car ${fm('4x')} et 5 ne sont pas de même nature.</p>
+ <p>🎄 ${X} et ${fm('x^2')} ne sont pas de même nature : ${fm('x^2+x')} ne se réduit pas.</p>
+ <p>🎄 Dans un produit, on multiplie les nombres entre eux :</p>
+ <p style="padding-left:28px">${fm('3*x*5')} = ${fm('15x')} et ${fm('2x*4x')} = ${fm('8x^2')}</p></div>`,
+tester:()=>{const Lt=[[3,'x'],[-5,'']],Rt=[[5,'x'],[-9,'']];const col=v=>{const a=tot(Lt,{x:v}),b=tot(Rt,{x:v}),s=x=>`<b class="tv">${x}</b>`;
+ return `<div><p>Est-elle vraie pour ${X} = <span class="tv">${v}</span> ?</p><div class="row"><span class="tl">${fm('3x-5')}</span> = 3 × ${s(v)} − 5 = ${3*v} − 5 = ${a}</div><div class="row"><span class="tr">${fm('5x-9')}</span> = 5 × ${s(v)} − 9 = ${5*v} − 9 = ${b}</div><div class="row">Donc l’égalité est <b>${a===b?'vraie':'fausse'}</b> pour ${fm('x='+v)}.</div></div>`};
+ return `<div class="box"><span class="tag">La démarche attendue</span><p>On considère l’égalité ${eqH(Lt,Rt)}.</p><div class="cols">${col(4)}${col(2)}</div></div>`}};
+
+/* ---------- état ---------- */
+const KEY='revision-noel-litteral-5e-v2';
+const fresh=()=>Object.fromEntries(PD.map(p=>[p.id,{place:null,got:p.g.map(()=>false),series:p.g.map(()=>0)}]));
+let ST=fresh();try{const s=JSON.parse(localStorage.getItem(KEY));if(s)PD.forEach(p=>{if(s[p.id]&&s[p.id].got){const o=s[p.id];while(o.got.length<p.g.length){o.got.push(false);o.series.push(0)}ST[p.id]=o}})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const BELTS=[{name:'Ceinture blanche',c:'#f6f6f6',e:'#a9a9a9'},{name:'Ceinture verte',c:'#2f9e52',e:'#1c6a35'},{name:'Ceinture rouge',c:'#d93030',e:'#8f1b1b'},{name:'Ceinture noire',c:'#1c1c1c',e:'#8a8a8a'}];
+const beltSVG=(b,cls='')=>`<svg class="${cls}" viewBox="0 0 160 96" aria-hidden="true"><rect x="4" y="26" width="152" height="20" rx="5" fill="${b.c}" stroke="${b.e}" stroke-width="2"/><path d="M71 44 52 88 68 91 80 50Z" fill="${b.c}" stroke="${b.e}" stroke-width="2"/><path d="M89 44 108 88 92 91 80 50Z" fill="${b.c}" stroke="${b.e}" stroke-width="2"/><rect x="66" y="18" width="28" height="35" rx="6" fill="${b.c}" stroke="${b.e}" stroke-width="2"/></svg>`;
+const BCOL=['#c41e3a','#d99a1e','#2e6bb0','#d6248f','#c41e3a'],BPOS=[[110,100],[82,150],[140,146],[66,208],[154,210]];
+const red=id=>ST[id].got[2];
+function renderTree(){
+  $('#boules').innerHTML=PD.map((p,i)=>{const on=red(p.id);return `<circle class="bo${on?' on':''}" cx="${BPOS[i][0]}" cy="${BPOS[i][1]}" r="13" style="${on?'fill:'+BCOL[i]:''}"><title>Partie ${i+1} · ${p.name}${on?' : ceinture rouge obtenue':''}</title></circle><text x="${BPOS[i][0]}" y="${BPOS[i][1]}">${i+1}</text>`}).join('');
+  $('#star').classList.toggle('on',PD.every(p=>red(p.id)));
+  $('#nav').innerHTML=PD.map((p,i)=>`<a href="#${p.id}"><i class="${red(p.id)?'on':''}"></i>${i+1} · ${p.name}</a>`).join('')+`<a href="#coffre">🎅 Le coffre</a>`;markNav()}
+
+/* ---------- sections ---------- */
+$('#main').innerHTML=PD.map((p,i)=>`<section id="${p.id}"${i?' hidden':''}><h2>${p.title}</h2><p class="lead">${p.lead} <span class="goal">Objectif : la ceinture rouge</span></p>
+ <details class="rap" open><summary>Rappel de cours</summary>${RAP[p.id]()}</details>
+ <div class="rail"></div><div class="arena"></div>
+ <div class="actions"><button class="btn ghost" data-diag>Refaire l’évaluation diagnostique</button></div></section>`).join('');
+const sec=id=>document.getElementById(id);
+const level=id=>ST[id].got.indexOf(false);
+function renderBelts(id){const p=PD.find(x=>x.id===id),s=ST[id],lv=level(id);
+  sec(id).querySelector('.rail').style.gridTemplateColumns=`repeat(${p.g.length},minmax(0,1fr))`;sec(id).querySelector('.rail').innerHTML=BELTS.slice(0,p.g.length).map((b,i)=>{const got=s.got[i],cur=i===lv,lock=!got&&!cur;
+    return `<button class="belt ${got?'got':''} ${cur?'cur':''} ${lock?'lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''}>${beltSVG(b)}<strong>${b.name}</strong><small>${got?'Obtenue ✓':cur?'En cours':'Verrouillée'}</small><small>${p.d[i]}</small></button>`}).join('');
+  sec(id).querySelectorAll('.belt').forEach(el=>el.onclick=()=>{const i=+el.dataset.i;if(s.got[i]||i===level(id))intro(id,i)})}
+
+/* ---------- calcul écrit par l’élève (grand champ) ---------- */
+function memCheck(inp){const L=inp.dataset.l,ex=inp.dataset.ex.split('|'),vals=inp.dataset.vals.split('|').map(Number);
+  const raw=inp.value.split('=').map(t=>t.trim()).filter(Boolean);
+  if(raw.length<3)return{retry:'Sur chaque ligne, écris un membre de l’égalité, puis son calcul, puis son résultat, avec les signes =.'};
+  let r0;try{r0=ev(raw[0])}catch(e){return{retry:'Je ne comprends pas « '+esc(raw[0])+' » : vérifie l’écriture.'}}
+  for(const u of r0.used)if(u!==L)return{retry:`La lettre « ${u} » n’est pas attendue ici.`};
+  if(!r0.used.size)return{retry:'Commence chaque ligne par un membre de l’égalité (avec la lettre), puis écris son calcul.'};
+  const which=sameF(raw[0],ex[0],[L])?0:sameF(raw[0],ex[1],[L])?1:-1;
+  const rest=raw.slice(1).map(g=>L==='x'?g.replace(/[xX]/g,'×'):g),vs=[];
+  for(const g of rest){let r;try{r=ev(g)}catch(e){return{retry:'Je ne comprends pas ton calcul « '+esc(g)+' » : vérifie les signes.'}}
+    if(r.used.size)return{retry:'Après le premier signe =, remplace la lettre par sa valeur.'};vs.push(r.f({}))}
+  if(!/^-?\d+(\.\d+)?$/.test(PN(rest[rest.length-1])))return{retry:'Termine chaque ligne par le résultat.'};
+  if(which<0)return{ok:false,which};
+  return{ok:vs.every(v=>Math.abs(v-vals[which])<1e-9),which}}
+function bigCheck(inp){const k=inp.dataset.k,val=+inp.dataset.val;if(k==='member')return memCheck(inp);
+  let segs=inp.value.replace(/[xX]/g,'×').split('=').map(t=>t.trim()).filter(Boolean);
+  if(inp.dataset.nm&&segs[0]!==inp.dataset.nm)return{retry:`Commence chaque ligne par « ${inp.dataset.nm} = ».`};
+  if(segs.length&&/^[A-Za-z]$/.test(segs[0]))segs.shift();
+  if(!segs.length)return{retry:'Écris ton calcul.'};
+  const vs=[];for(const g of segs){let r;try{r=ev(g)}catch(e){return{retry:'Je ne comprends pas ton calcul « '+esc(g)+' » : vérifie les signes et les parenthèses.'}}
+    if(r.used.size)return{retry:'Remplace la lettre par sa valeur : il ne doit plus y avoir de lettre.'};vs.push(r.f({}))}
+  const op=g=>/[*+^(]|.-/.test(PN(g)),isNum=g=>/^-?\d+(\.\d+)?$/.test(PN(g));
+  if(k==='first'&&!op(segs[0]))return{retry:'Sur la première ligne, écris le remplacement (le calcul), pas seulement le résultat.'};
+  if(k==='last'&&!isNum(segs[segs.length-1]))return{retry:'Sur la dernière ligne, écris le résultat final.'};
+  if(k==='chain'&&(segs.length<2||!op(segs[0])||!isNum(segs[segs.length-1])))return{retry:'Écris tout le calcul : le remplacement, les étapes avec les signes =, jusqu’au résultat.'};
+  return{ok:vs.every(v=>Math.abs(v-val)<1e-9)}}
+let lastBig=null;
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input.big'))lastBig=e.target});
+document.addEventListener('click',e=>{const b=e.target.closest('.bkeys .key');if(!b)return;const card=b.closest('.qcard'),inp=(lastBig&&card.contains(lastBig))?lastBig:card.querySelector('input.big');
+  if(!inp||inp.readOnly)return;const t=b.dataset.k,a=inp.selectionStart??inp.value.length,c=inp.selectionEnd??a;inp.value=inp.value.slice(0,a)+t+inp.value.slice(c);inp.focus();inp.setSelectionRange(a+t.length,a+t.length)});
+
+const brk=t=>t.replace(/([.?!…]) (?=[A-ZÀÂÉÈÊÎÔÙÛÇ«])/g,'$1<br>');
+/* ---------- moteur de questions ---------- */
+let diagMode=false;
+function quiz(box,qs,{feedback,title,end}){let i=0,score=0;const res=[],giv=[],n=qs.length;
+  const show=()=>{const q=qs[i];box._q=q;let body='';
+    if(q.k==='t'){const keys=[...q.v,'²','×','+','−','(',')'];body=`<div class="actions" style="margin:6px 0">${q.pre?`<b>${q.pre}</b>`:''}<input class="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse"></div>
+      <div class="keys">${keys.map(k=>`<button class="key" type="button" data-k="${k}">${/^[a-z]$/.test(k)?`<span class="m">${mi(k)}</span>`:k}</button>`).join('')}</div><div class="prev small"></div>`}
+    else if(q.k==='m'){q.ch=q.ch||shuffle([q.good,...q.bads]);body=`<div class="choices">${q.ch.map((c,j)=>`<button class="ch" type="button" data-j="${j}"><b>${'ABCD'[j]}</b><span>${c}</span></button>`).join('')}</div>`}
+    else body=q.form+(q.form.includes('class="big"')?`<div class="keys bkeys" style="margin-top:10px">${[...(q.form.match(/data-l="([a-z])"/)?[q.form.match(/data-l="([a-z])"/)[1]]:[]),'×','²','(',')','+','−','='].map(k=>`<button class="key" type="button" data-k="${k}">${k}</button>`).join('')}</div><p class="small" style="margin:6px 0 0">Dans les calculs, tu peux taper x ou * pour le signe ×.</p>`:'');
+    box.innerHTML=`<div class="qcard">${title}<div class="qhead"><span>Question ${i+1} / ${n}</span><div class="dots">${qs.map((_,j)=>`<i class="${j<i?(feedback?(res[j]?'ok':'ko'):'done'):j===i?'cur':''}"></i>`).join('')}</div></div>
+      <div class="qtext">${brk(q.q)}</div>${body}<div class="fb" aria-live="polite"></div><div class="actions"><button class="btn" data-vbtn>Valider</button></div></div>`;
+    const card=box.querySelector('.qcard'),fb=box.querySelector('.fb');let sel=null;
+    if(q.k==='t'){const inp=card.querySelector('.ans'),prv=card.querySelector('.prev');
+      inp.oninput=()=>{try{ev(inp.value);prv.innerHTML='Tu as écrit : '+fm(PN(inp.value).replace(/[÷:]/g,'/').replace(/\./g,','))}catch(e){prv.textContent=''}};
+      card.querySelectorAll('.key').forEach(k=>k.onclick=()=>{if(inp.readOnly)return;const t=k.dataset.k,a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;inp.value=inp.value.slice(0,a)+t+inp.value.slice(b);inp.focus();inp.setSelectionRange(a+t.length,a+t.length);inp.oninput()});
+      inp.onkeydown=e=>{if(e.key==='Enter')validate()}}
+    if(q.k==='m')card.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(b.disabled)return;sel=+b.dataset.j;card.querySelectorAll('.ch').forEach(x=>x.classList.toggle('sel',x===b))});
+    if(q.k==='f')card.querySelectorAll('input.num,input.big').forEach(inp=>inp.onkeydown=e=>{if(e.key==='Enter')validate()});
+    const warn=m=>{fb.innerHTML=`<p class="wt">${m}</p>`};
+    const validate=()=>{let ok,msg='';
+      if(q.k==='t'){const inp=card.querySelector('.ans');if(!inp.value.trim())return warn('Écris ta réponse.');const r=checkT(q,inp.value);if(r.retry)return warn(r.retry);
+        ok=r.ok;msg=r.msg||'';giv[i]=esc(inp.value);inp.readOnly=true;if(feedback)inp.classList.add(ok?'ok':'ko')}
+      else if(q.k==='m'){if(sel===null)return warn('Choisis une réponse.');ok=q.ch[sel]===q.good;giv[i]=q.ch[sel];
+        card.querySelectorAll('.ch').forEach((b,k)=>{b.disabled=true;if(feedback){if(q.ch[k]===q.good)b.classList.add('good');else if(k===sel)b.classList.add('bad')}})}
+      else{const ins=[...card.querySelectorAll('input[data-acc]')],bg=[...card.querySelectorAll('input.big')],pk=[...card.querySelectorAll('.pick')];
+        if(ins.some(x=>!x.value.trim())||bg.some(x=>!x.value.trim())||pk.some(g=>!g.querySelector('.on')))return warn('Complète toutes les cases'+(pk.length?' et choisis la conclusion.':'.'));
+        const bc=bg.map(bigCheck);bg.forEach((x,j)=>{if(x.dataset.k!=='member'||bc[j].retry||bc[j].which<0)return;const col=x.closest('.cols>div');if(bg.some((y,k)=>k<j&&y.dataset.k==='member'&&y.closest('.cols>div')===col&&bc[k].which===bc[j].which))bc[j]={retry:'Écris un membre de l’égalité par ligne : le membre de gauche sur une ligne, le membre de droite sur l’autre.'}});const rt=bc.find(r=>r.retry);if(rt)return warn(rt.retry);
+        ok=true;bg.forEach((x,j)=>{const g=bc[j].ok;if(!g)ok=false;x.readOnly=true;if(feedback){x.classList.add(g?'ok':'ko');if(!g)x.insertAdjacentHTML('afterend',`<span class="fix">→ ${x.dataset.sol}</span>`)}});ins.forEach(x=>{const g=PN(x.value)===x.dataset.acc;if(!g)ok=false;x.readOnly=true;if(feedback){x.classList.add(g?'ok':'ko');if(!g)x.insertAdjacentHTML('afterend',`<span class="fix">→ ${x.dataset.acc}</span>`)}});
+        pk.forEach(g=>{const v=g.querySelector('.on').dataset.v,good=v===g.dataset.ans;if(!good)ok=false;g.classList.add('lock');if(feedback){g.classList.add(good?'ok':'ko');if(!good)g.querySelectorAll('button').forEach(b=>{b.classList.toggle('good',b.dataset.v===g.dataset.ans);b.classList.toggle('bad',b.dataset.v===v)})}});
+        giv[i]=ok?'✓ tout juste':'✗ au moins une erreur'}
+      res[i]=ok;if(ok)score++;if(ok&&feedback)addXP(10);
+      fb.innerHTML=feedback?`<p class="${ok?'okt':'kot'}"><b>${ok?pick(['Bravo !','Exact !','Joyeux calcul !','Parfait !']):'Pas tout à fait…'}</b> <span style="color:var(--ink)">${msg} ${ok?'':((q.k==='f'?'':'Réponse attendue : '+q.sol+'. ')+(q.expl||''))}</span></p>`:'';
+      const b=card.querySelector('[data-vbtn]');b.textContent=i<n-1?'Question suivante →':'Voir mon résultat';b.onclick=()=>{i++;i<n?show():end(score,qs,giv,res)};b.focus({preventScroll:true})};
+    card.querySelector('[data-vbtn]').onclick=validate;
+    card.scrollIntoView({block:'nearest'})};
+  show()}
+
+function diag(id){const p=PD.find(x=>x.id===id);diagMode=true;
+  const qs=[0,1,2].flatMap(b=>shuffle(p.g[b]).slice(0,2).map(g=>g()));diagMode=false;
+  quiz(sec(id).querySelector('.arena'),qs,{feedback:false,title:'<p class="small" style="margin:0 0 6px"><b>Évaluation diagnostique</b> · 6 questions, pas de correction pendant le test</p>',end:(s,qs,giv,res)=>{
+    addXP(5*s,'évaluation diagnostique');const pl=s<=2?0:s<=4?1:2,st=ST[id];st.place=s;st.got=p.g.map(()=>false);for(let k=0;k<pl;k++)st.got[k]=true;save();renderBelts(id);renderTree();const b=BELTS[pl];
+    const ar=sec(id).querySelector('.arena');
+    ar.innerHTML=`<div class="qcard"><div class="big">${beltSVG(b,'win')}<div><h2>${s} / 6</h2><p style="margin:0">Tu commences à la <b>${b.name.toLowerCase()}</b>${pl?' : les ceintures précédentes sont validées par l’évaluation':''}.</p>
+    <div class="actions"><button class="btn" data-go>Commencer la ${b.name.toLowerCase()} →</button></div></div></div>
+    <h3>Correction</h3><div class="scroll"><table class="recap"><tr><th>Question</th><th>Ta réponse</th><th>Réponse attendue</th></tr>${qs.map((q,k)=>`<tr><td>${q.q.replace(/<div class="(fig|prog)"[\s\S]*$/,'…')}</td><td class="${res[k]?'okt':'kot'}">${res[k]?'✓':'✗'} ${giv[k]}</td><td>${q.sol}</td></tr>`).join('')}</table></div>
+    <p class="small">Barème : 0 à 2 → ceinture blanche · 3 ou 4 → ceinture verte · 5 ou 6 → ceinture rouge.</p></div>`;
+    ar.querySelector('[data-go]').onclick=()=>intro(id,pl)}})}
+function intro(id,i){const p=PD.find(x=>x.id===id),b=BELTS[i],s=ST[id],need=Math.ceil(.75*p.n);
+  sec(id).querySelector('.arena').innerHTML=`<div class="qcard"><div class="big">${beltSVG(b)}<div><h2>${b.name}</h2><p style="margin:0">${p.d[i]}</p>
+  <p class="small">${s.got[i]?'Ceinture déjà obtenue : tu peux t’entraîner encore.':`${p.n} questions · au moins ${need} bonnes réponses pour l’obtenir.`} Séries déjà faites : ${s.series[i]}</p>
+  <div class="actions"><button class="btn" data-go>${s.series[i]?'Nouvelle série':'Commencer la série'}</button></div></div></div></div>`;
+  sec(id).querySelector('[data-go]').onclick=()=>run(id,i)}
+function run(id,i){const p=PD.find(x=>x.id===id);let pool=[];while(pool.length<p.n)pool.push(...shuffle(p.g[i]));
+  quiz(sec(id).querySelector('.arena'),pool.slice(0,p.n).map(g=>g()),{feedback:true,title:`<p class="small" style="margin:0 0 6px"><b>${BELTS[i].name}</b> · série n° ${ST[id].series[i]+1}</p>`,end:s=>result(id,i,s)})}
+function result(id,i,s){const p=PD.find(x=>x.id===id),b=BELTS[i],st=ST[id],need=Math.ceil(.75*p.n),pass=s>=need,first=pass&&!st.got[i];
+  st.series[i]++;if(first)addXP(50,b.name.toLowerCase()+' obtenue');if(pass)st.got[i]=true;save();renderBelts(id);renderTree();const lv=level(id),k=PD.indexOf(p),nx=PD[k+1];let msg,btns;
+  if(pass){msg=`<h2>${first?b.name+' obtenue !':'Série réussie !'}</h2><p style="margin:0">${s} / ${p.n}, soit ${Math.round(s/p.n*100)} %.</p>`;
+    if(i===3&&first)msg+=`<p class="okt"><b>Ceinture noire : défi relevé, tu es un maître de la réduction ! 🥋</b></p>`;if(i===2&&first)msg+=`<p class="okt"><b>Ceinture rouge : la boule ${k+1} du sapin est allumée ! 🎄</b></p>`;
+    btns=lv>=0?`<button class="btn" data-nx>Passer à la ${BELTS[lv].name.toLowerCase()} →</button>`:(nx?`<a class="btn" href="#${nx.id}" style="text-decoration:none;display:inline-grid;place-items:center">Partie ${k+2} →</a>`:'<button class="btn" data-ag>Nouvelle série</button>')}
+  else{msg=`<h2>${s} / ${p.n} : encore un effort !</h2><p style="margin:0">Il faut au moins ${need} bonnes réponses (75 %). Relis le rappel de cours et les corrections, puis essaie une nouvelle série.</p>`;
+    btns=`<button class="btn" data-ag>Nouvelle série</button>`}
+  const ar=sec(id).querySelector('.arena');
+  ar.innerHTML=`<div class="qcard"><div class="big">${beltSVG(pass?b:{c:'none',e:'#9b8fb0'},pass?'win':'')}<div>${msg}<div class="actions">${btns}</div></div></div></div>`;
+  const a=ar.querySelector('[data-nx]');if(a)a.onclick=()=>intro(id,lv);const g=ar.querySelector('[data-ag]');if(g)g.onclick=()=>run(id,i);ar.scrollIntoView({block:'nearest'})}
+
+PD.forEach(p=>{renderBelts(p.id);const d=sec(p.id).querySelector('[data-diag]');
+  d.onclick=()=>{if(d.dataset.armed){delete d.dataset.armed;d.textContent='Refaire l’évaluation diagnostique';diag(p.id);sec(p.id).querySelector('.arena').scrollIntoView({block:'nearest'})}
+    else{d.dataset.armed=1;d.textContent='Confirmer : refaire le test (tes ceintures seront recalculées) ?'}}});
+
+/* ================= LE JEU : LE COFFRE DU PÈRE NOËL ================= */
+const GKEY='revision-noel-coffre-5e';
+const CODE=[7,2,5,3,8];
+const LV=[['Très difficile',20],['Difficile',40],['Moyenne',60],['Facile',80],['Très facile',100]];
+const DZ='<span class="small">Le chiffre cherché est le chiffre des dizaines du résultat.</span>',UN='<span class="small">Le chiffre cherché est le chiffre des unités du résultat.</span>',SC='<span class="small">La somme des chiffres de la réponse donne le chiffre cherché.</span>';
+const emo=l=>`<div class="emo">${l.map(r=>`<div>${r}</div>`).join('')}</div>`;
+const triF=`<div class="fig"><svg viewBox="0 0 240 190" role="img" aria-label="Un triangle partagé par un segment qui part du sommet du haut et rejoint la base"><polygon points="120,15 20,175 220,175" fill="#fde6e6" stroke="#c41e3a" stroke-width="3"/><line x1="120" y1="15" x2="90" y2="175" stroke="#c41e3a" stroke-width="3"/></svg></div>`;
+const ENIG=[[
+ `📐 Le triangle ABC est isocèle en A. On prolonge le côté [CB] au-delà du point B. L’angle formé par ce prolongement et le côté [BA] mesure 125°. Quelle est la mesure de l’angle Â du triangle ? ${DZ}`,
+ `🎁 Trouve la valeur du « ? ».${emo(['🎁 + 🎁 + 🎁 = 30','🎁 + 🎄 + 🎄 = 16','🎄 + ⭐ + ⭐ = 13','⭐ × 🎄 + 🎁 = ?'])}${SC}`,
+ `🔢 Voici une suite logique de nombres : 61 ; 52 ; 43 ; 34 ; … Quel est le nombre suivant ? ${SC}`,
+ `✖️ Calcule 0,7 × 10.`,
+ `🔢 Calcule 56 ÷ 8.`
+],[
+ `📐 Deux droites parallèles sont coupées par une sécante. Un angle mesure 152°. L’angle qui lui est adjacent et supplémentaire est alterne-interne avec un angle ẑ. Quelle est la mesure de ẑ ? ${DZ}`,
+ `📏 Un rectangle a un périmètre de 14 cm et une longueur de 5 cm. Quelle est sa largeur, en cm ?`,
+ `🦌 Un renne et son petit ont 24 ans à eux deux. Le renne a 20 ans de plus que son petit. Quel âge a le petit ?`,
+ `🗺️ Quelle est l’ordonnée du point M(6 ; 2) ?`,
+ `🔢 Calcule 14 ÷ 7.`
+],[
+ `📐 Un triangle est isocèle et son angle principal mesure 130°. Quelle est la mesure de chacun de ses deux angles à la base ? ${UN}`,
+ `🗺️ B est le symétrique du point A(2 ; 1) par rapport au point I. B a pour coordonnées (8 ; 1). Quelle est l’abscisse du point I ?`,
+ `🧮 Calcule 3 + 4 × 2 − 6.`,
+ `✏️ Calcule ${fm('3a-4')} pour ${fm('a=3')}.`,
+ `✖️ Calcule 0,5 × 10.`
+],[
+ `🎁 Le lutin Elio a trois fois plus de cadeaux que Lina. S’il lui donne 1 cadeau, il en aura deux fois plus qu’elle. Combien Lina a-t-elle de cadeaux au départ ?`,
+ `📐 Dans un triangle, un angle est droit et un autre mesure 60°. Quelle est la mesure du troisième angle ? ${DZ}`,
+ `🔢 Voici une suite logique de nombres : 1 ; 1 ; 2 ; 3 ; 5 ; 8 ; 13 ; … Quel est le nombre suivant ? ${SC}`,
+ `🔺 Combien y a-t-il de triangles dans cette figure ?${triF}`,
+ `✏️ Le triple de ${N} s’écrit « ? ${N} ». Quel chiffre remplace le point d’interrogation ?`
+],[
+ `🗺️ Le point A’(5 ; 7) est le symétrique du point A(1 ; 3) par rapport au point I. Calcule la somme de l’abscisse et de l’ordonnée de I.`,
+ `📐 Un angle mesure 100°. Quelle est la mesure de l’angle qui lui est adjacent et supplémentaire ? ${DZ}`,
+ `🦌 Le Père Noël arrive avec 4 rennes. Sur le dos de chaque renne voyagent 3 lutins. Combien y a-t-il d’êtres vivants en tout, Père Noël compris ? ${SC}`,
+ `🗺️ Quelle est l’abscisse du point P(8 ; −3) ?`,
+ `✖️ Calcule 0,8 × 10.`
+]];
+const MSG=`<p>Bravo, petit lutin des maths ! 🎄</p><p>Tu as trouvé le code de mon coffre. Pendant ces vacances, tu as appris à écrire, calculer, simplifier et réduire des expressions avec des lettres, et à tester une égalité.</p><p>Repose-toi bien, profite de ta famille, et reviens en janvier prêt à continuer l’aventure.</p><p>Joyeux Noël !<br><b>Mme Roussel et le Père Noël</b> 🎅</p>`;
+const gFresh=()=>({xp:0,spent:0,open:CODE.map(()=>[]),tries:CODE.map(()=>({})),found:CODE.map(()=>false),done:false});
+let GS=gFresh();try{const g=JSON.parse(localStorage.getItem(GKEY));if(g&&typeof g.xp==='number')GS={...GS,...g}}catch(e){}
+const gSave=()=>{try{localStorage.setItem(GKEY,JSON.stringify(GS))}catch(e){}};
+const xpLeft=()=>GS.xp-GS.spent;
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.innerHTML=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function addXP(n,why){if(!n)return;GS.xp+=n;gSave();renderXP();toast(`⭐ +${n} XP${why?' · '+why:''}`);if(!$('#coffre').hidden)renderCoffre()}
+function renderXP(){$('#xp').innerHTML=`⭐ <b>${xpLeft()}</b> XP · coffre : ${GS.found.filter(Boolean).length}/5`}
+function renderCoffre(){const el=$('#coffreIn');
+  el.innerHTML=`<div class="xpbar"><span>Tes XP disponibles : <b>${xpLeft()}</b></span><span class="small">XP gagnés en tout : ${GS.xp} · dépensés : ${GS.spent}</span></div>
+  <div class="codelock" aria-label="Code du coffre">${CODE.map((d,i)=>`<span class="${GS.found[i]?'got':''}">${GS.found[i]?d:'?'}</span>`).join('')}</div>
+  ${CODE.map((d,i)=>`<div class="digit card"><h3>Chiffre ${i+1} ${GS.found[i]?`<span class="okt">: ${d} ✓</span>`:''}</h3>
+   ${GS.found[i]?'<p class="small" style="margin:0">Chiffre trouvé !</p>':ENIG[i].map((q,j)=>{const op=GS.open[i].includes(j),t=GS.tries[i][j]||0,dead=t>=2;
+     return `<div class="enig ${op?'op':''}"><div class="eh"><b>Énigme ${j+1}</b><span class="lvl l${j}">${LV[j][0]}</span>${op?'':`<button class="btn" data-buy="${i}-${j}" ${xpLeft()<LV[j][1]?'disabled':''}>Débloquer · ${LV[j][1]} XP</button>`}</div>
+     ${op?`<p>${brk(q)}</p>${dead?'<p class="kot small">Deux essais ratés : cette énigme est fermée. Débloque une autre énigme pour ce chiffre.</p>':`<div class="actions" style="margin:6px 0"><input class="num" maxlength="2" inputmode="numeric" aria-label="Chiffre trouvé" data-ans="${i}-${j}"><button class="btn ghost" data-try="${i}-${j}">Valider</button><span class="small">${t?'Encore 1 essai.':'2 essais.'}</span></div>`}`:''}</div>`}).join('')}</div>`).join('')}
+  <div class="card open"><h3>Ouvrir le coffre</h3><p class="small" style="margin:0 0 8px">Tape le code à cinq chiffres.</p>
+   <div class="actions"><input class="ans" id="code" maxlength="5" inputmode="numeric" placeholder="_ _ _ _ _" aria-label="Code du coffre" style="font-style:normal;letter-spacing:8px;max-width:220px"><button class="btn" id="openb">Ouvrir 🔑</button><span id="codemsg"></span></div></div>
+  ${GS.done?`<div class="lettre">${MSG}</div>`:''}`;
+  el.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.buy.split('-').map(Number);if(xpLeft()<LV[j][1])return;GS.spent+=LV[j][1];GS.open[i].push(j);gSave();renderXP();renderCoffre()});
+  el.querySelectorAll('[data-try]').forEach(b=>{const[i,j]=b.dataset.try.split('-').map(Number),inp=el.querySelector(`[data-ans="${i}-${j}"]`);
+    const go=()=>{const v=inp.value.trim();if(!/^\d$/.test(v))return;if(+v===CODE[i]){GS.found[i]=true;gSave();renderXP();toast(`🔓 Chiffre ${i+1} trouvé : ${CODE[i]} !`);renderCoffre()}
+      else{GS.tries[i][j]=(GS.tries[i][j]||0)+1;gSave();renderCoffre();toast('❄️ Ce n’est pas le bon chiffre')}};
+    b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}});
+  const ob=$('#openb'),ci=$('#code');ci.onkeydown=e=>{if(e.key==='Enter')ob.click()};
+  ob.onclick=()=>{if(!GS.found.every(Boolean)){$('#codemsg').innerHTML='<span class="kot">Le coffre reste fermé… Trouve d’abord toi-même les cinq chiffres grâce aux énigmes.</span>';return}
+    if(ci.value.replace(/\D/g,'')===CODE.join('')){GS.done=true;gSave();renderXP();renderCoffre();$('.lettre').scrollIntoView({block:'center'})}
+    else $('#codemsg').innerHTML='<span class="kot">Ce n’est pas le bon code. Relis les chiffres trouvés.</span>'}}
+$('#main').insertAdjacentHTML('beforeend',`<section id="coffre" hidden><h2>🎅 Le coffre du Père Noël</h2>
+ <p class="lead">Le Père Noël a caché un message dans son coffre, fermé par un code à cinq chiffres. Chaque bonne réponse te fait gagner des XP : <b>+10 XP</b> par bonne réponse dans une série, <b>+5 XP</b> par bonne réponse à une évaluation diagnostique, <b>+50 XP</b> par ceinture obtenue. Dépense tes XP pour débloquer des énigmes sur tout ce que tu as appris depuis septembre (angles, symétrie centrale, repérage, calculs, logique, calcul littéral) : chaque énigme donne un chiffre du code. <b>Plus l’énigme est facile, plus elle coûte cher !</b> Tu as deux essais par énigme.</p>
+ <div id="coffreIn"></div></section>`);
+
+/* ---------- sauvegarde par code (pour changer d’ordinateur) ---------- */
+const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+/* code court : base mixte (ceintures, XP disponibles par pas de 5, état de chaque chiffre du coffre) + contrôle */
+function fields(){const f=[];PD.forEach(p=>{const s=ST[p.id];f.push([s.place==null&&!s.got.some(Boolean)?0:1,2]);s.got.forEach(g=>f.push([g?1:0,2]))});
+  f.push([Math.min(1023,Math.round(Math.max(0,GS.xp-GS.spent)/5)),1024]);
+  for(let i=0;i<5;i++)f.push([GS.found[i]?32:GS.open[i].reduce((m,j)=>m|1<<j,0),33]);return f}
+function makeCode(){let v=0n;for(const[x,r]of fields())v=v*BigInt(r)+BigInt(x);v=v*13n+v%13n;
+  let out='';for(let k=0;k<12;k++){out=B32[Number(v&31n)]+out;v>>=5n}return out.match(/.{4}/g).join('-')}
+function readCode(str){const t=str.toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');if(t.length!==12)return null;
+  let v=0n;for(const c of t){const d=B32.indexOf(c);if(d<0)return null;v=(v<<5n)|BigInt(d)}
+  const ck=v%13n;v/=13n;if(v%13n!==ck)return null;
+  const radii=[];PD.forEach(p=>{radii.push(2);p.g.forEach(()=>radii.push(2))});radii.push(1024);for(let i=0;i<5;i++)radii.push(33);
+  const vals=[];for(let k=radii.length-1;k>=0;k--){const r=BigInt(radii[k]);vals[k]=Number(v%r);v/=r}if(v!==0n)return null;
+  let k=0;const st=fresh();PD.forEach(p=>{const d=vals[k++];st[p.id].place=d?0:null;p.g.forEach((_,i)=>{st[p.id].got[i]=!!vals[k++]})});
+  const gs=gFresh();gs.xp=vals[k++]*5;for(let i=0;i<5;i++){const c=vals[k++];if(c===32)gs.found[i]=true;else for(let j=0;j<5;j++)if(c>>j&1)gs.open[i].push(j)}
+  return{st,gs}}
+document.body.insertAdjacentHTML('beforeend',`<div class="ov" id="ov" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="svt">
+ <h2 id="svt">💾 Sauvegarder ou reprendre mon travail</h2>
+ <p class="small">Sur cet ordinateur, ton travail est enregistré tout seul. Ce code sert seulement si tu changes d’ordinateur, de tablette ou de navigateur.</p>
+ <h3>1. Avant de quitter : copie ton code</h3>
+ <div class="code" id="mycode"></div>
+ <div class="actions"><button class="btn" id="copyb">Copier le code</button><span id="copymsg" class="small"></span></div>
+ <p class="small">Garde ce code : recopie-le. Pense à prendre un nouveau code à la fin de chaque séance de travail.</p>
+ <h3>2. Sur un autre ordinateur : colle ton code</h3>
+ <div class="actions"><input class="ans" id="incode" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code de sauvegarde" style="font-style:normal;font-family:Nunito,sans-serif;letter-spacing:1px"><button class="btn" id="loadb">Reprendre</button></div>
+ <div id="loadmsg" aria-live="polite"></div>
+ <div class="actions" style="justify-content:flex-end"><button class="btn ghost" id="closeb">Fermer</button></div></div></div>`);
+const ov=$('#ov');
+const openSave=()=>{$('#mycode').textContent=makeCode();$('#copymsg').textContent='';$('#loadmsg').innerHTML='';$('#incode').value='';delete $('#loadb').dataset.armed;$('#loadb').textContent='Reprendre';ov.hidden=false;$('#copyb').focus()};
+$('#savebtn').onclick=openSave;$('#closeb').onclick=()=>{ov.hidden=true};
+ov.onclick=e=>{if(e.target===ov)ov.hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)ov.hidden=true});
+$('#copyb').onclick=()=>{const c=$('#mycode').textContent;const sel=()=>{const r=document.createRange();r.selectNodeContents($('#mycode'));const s=getSelection();s.removeAllRanges();s.addRange(r)};
+  try{navigator.clipboard.writeText(c).then(()=>{$('#copymsg').textContent='✓ Code copié !'},()=>{sel();$('#copymsg').textContent='Le code est sélectionné : fais Ctrl + C, ou recopie-le.'})}catch(e){sel();$('#copymsg').textContent='Le code est sélectionné : fais Ctrl + C, ou recopie-le.'}};
+$('#loadb').onclick=()=>{const r=readCode($('#incode').value),b=$('#loadb');
+  if(!r){$('#loadmsg').innerHTML='<p class="kot">Ce code n’est pas valable. Vérifie chaque caractère (12 lettres et chiffres).</p>';return}
+  if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Confirmer : remplacer mon travail actuel ?';$('#loadmsg').innerHTML=`<p class="wt">Code valable : ${r.gs.xp} XP disponibles, ${PD.filter(p=>r.st[p.id].got[2]).length} ceinture(s) rouge(s). Appuie encore pour reprendre ce travail.</p>`;return}
+  ST=r.st;GS=r.gs;save();gSave();PD.forEach(p=>{renderBelts(p.id);sec(p.id).querySelector('.arena').innerHTML=''});renderTree();renderXP();
+  $('#loadmsg').innerHTML='<p class="okt"><b>Ton travail est récupéré !</b></p>';delete b.dataset.armed;b.textContent='Reprendre';setTimeout(()=>{ov.hidden=true;route()},900)};
+
+/* ---------- navigation ---------- */
+function cur(){const h=location.hash.slice(1);return h==='coffre'||PD.some(p=>p.id===h)?h:'produire'}
+function markNav(){const p=cur();document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+p;a.toggleAttribute('aria-current',on);if(on){const n=a.parentElement;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}})}
+function route(){const p=cur();PD.forEach(x=>sec(x.id).hidden=x.id!==p);$('#coffre').hidden=p!=='coffre';markNav();
+  if(p==='coffre'){renderCoffre();if(location.hash)window.scrollTo(0,0);return}
+  const ar=sec(p).querySelector('.arena');if(!ar.innerHTML){const st=ST[p];if(st.place==null)diag(p);else{const lv=level(p);intro(p,lv<0?PD.find(x=>x.id===p).g.length-1:lv)}}
+  if(location.hash)window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+let rArm=null;
+$('#reset').onclick=()=>{const b=$('#reset');
+  if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Confirmer : éteindre le sapin et tout effacer ?';clearTimeout(rArm);rArm=setTimeout(()=>{b.classList.remove('armed');b.textContent='↺ Tout recommencer'},4000);return}
+  clearTimeout(rArm);b.classList.remove('armed');b.textContent='↺ Tout recommencer';ST=fresh();GS=gFresh();try{localStorage.removeItem(KEY);localStorage.removeItem(GKEY)}catch(e){}renderXP();
+  PD.forEach(p=>{renderBelts(p.id);sec(p.id).querySelector('.arena').innerHTML=''});renderTree();if(cur()==='produire')route();else location.hash='produire'};
+renderTree();renderXP();route();
+}
+</script>
+</body>
+</html>
